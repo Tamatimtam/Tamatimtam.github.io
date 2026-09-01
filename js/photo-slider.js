@@ -1,7 +1,7 @@
 /**
  * PHOTO-SLIDER.JS
  * Dynamically loads and slides all 31 portfolio photos from top-right.
- * Clean, unobstructed photo vistas without captions.
+ * Pure, unobstructed photo vistas.
  */
 
 const photoList = [
@@ -40,10 +40,6 @@ const photoList = [
 
 export function initPhotoSlider() {
   const sliderWrapper = document.getElementById("photoSliderWrapper");
-  const counterEl = document.getElementById("photoCounterText");
-  const prevBtn = document.getElementById("photoPrevBtn");
-  const nextBtn = document.getElementById("photoNextBtn");
-
   if (!sliderWrapper) return;
 
   // Generate slide elements dynamically
@@ -59,12 +55,6 @@ export function initPhotoSlider() {
   let activeIndex = 0;
   let autoplayTimer = null;
 
-  function updateCounter() {
-    if (counterEl) {
-      counterEl.textContent = `${activeIndex + 1} / ${photoList.length}`;
-    }
-  }
-
   function showSlide(newIndex) {
     slides.forEach((slide, i) => {
       slide.classList.remove("active", "prev-slide");
@@ -75,15 +65,10 @@ export function initPhotoSlider() {
 
     activeIndex = (newIndex + photoList.length) % photoList.length;
     slides[activeIndex].classList.add("active");
-    updateCounter();
   }
 
   function nextSlide() {
     showSlide(activeIndex + 1);
-  }
-
-  function prevSlide() {
-    showSlide(activeIndex - 1);
   }
 
   function startAutoplay() {
@@ -95,23 +80,8 @@ export function initPhotoSlider() {
     if (autoplayTimer) clearInterval(autoplayTimer);
   }
 
-  if (prevBtn) {
-    prevBtn.addEventListener("click", () => {
-      prevSlide();
-      startAutoplay();
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener("click", () => {
-      nextSlide();
-      startAutoplay();
-    });
-  }
-
   sliderWrapper.addEventListener("mouseenter", stopAutoplay);
   sliderWrapper.addEventListener("mouseleave", startAutoplay);
 
-  updateCounter();
   startAutoplay();
 }

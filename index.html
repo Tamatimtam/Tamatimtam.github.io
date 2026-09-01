@@ -21,7 +21,7 @@
 
   <main class="site-container">
 
-    <!-- 1. HERO SECTION (With Standalone 3D Card Image) -->
+    <!-- 1. HERO SECTION (Standalone 3D Card Image) -->
     <section class="hero-section" id="hero" aria-label="Hero Introduction">
       <div class="hero-visual-wrap">
         <img src="assets/images/hero-avatar.png" alt="Pratama Varian - Fullstack & Security Engineer" class="hero-avatar-standalone">
@@ -71,9 +71,6 @@
           <div class="card-dark-inner">
             <div class="photo-slider-wrapper" id="photoSliderWrapper">
               <!-- Dynamically populated with all 31 photo vistas by js/photo-slider.js -->
-            </div>
-            <div class="slider-controls-bar">
-              <span class="slider-counter" id="photoCounterText">1 / 31</span>
             </div>
           </div>
         </div>
@@ -167,7 +164,7 @@
       </div>
     </section>
 
-    <!-- 4. WORK EXPERIENCE (1 Year at PT. Lawang Sewu) -->
+    <!-- 4. DETAILED WORK EXPERIENCE -->
     <section class="experience-section reveal-fade-up" id="experience" aria-label="Work Experience">
       <div class="section-header">
         <span class="section-tag section-tag-dark">Career</span>
@@ -175,6 +172,7 @@
       </div>
 
       <div class="experience-list">
+        <!-- SDSN Indonesia -->
         <div class="exp-accordion-item card-light-frame">
           <div class="card-light-inner">
             <button class="exp-accordion-trigger" aria-expanded="true">
@@ -191,44 +189,59 @@
               <div class="exp-accordion-content">
                 <ul class="exp-bullets">
                   <li>Consulting directly with SDSN regional directors to migrate legacy infrastructure to a standalone <strong>Next.js portal (sdsnindonesia.org)</strong> with modular REST API integration.</li>
-                  <li>Engineered high-fidelity frontend storytelling components using modular JavaScript, Lenis (smooth scroll), Matter.js (2D physics), and GSAP ScrollTrigger for interactive policy data storytelling.</li>
-                  <li>Optimized REST API data fetching, asset pipelines, and SSR load speeds, achieving <strong>30%+ faster page load performance</strong> and smooth user navigation.</li>
+                  <li>Engineered high-fidelity storytelling components using modular JavaScript, Lenis smooth scrolling, Matter.js 2D physics, and GSAP ScrollTrigger for interactive policy data storytelling.</li>
+                  <li>Optimized REST API data fetching, asset pipelines, and SSR load speeds, achieving <strong>30%+ faster page load performance</strong>.</li>
                 </ul>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- PT. Lawang Sewu Teknologi -->
         <div class="exp-accordion-item card-light-frame">
           <div class="card-light-inner">
             <button class="exp-accordion-trigger" aria-expanded="false">
               <div class="exp-header-info">
-                <h3 class="exp-role">Full-Stack Security Engineer</h3>
-                <span class="exp-company">PT. Lawang Sewu Teknologi — Jakarta, Indonesia (On-site)</span>
+                <h3 class="exp-role">Security Engineer & DevSecOps (Full-Time)</h3>
+                <span class="exp-company">PT. Lawang Sewu Teknologi — Jakarta, Indonesia (On-site • 1 yr 1 mo)</span>
               </div>
               <div class="exp-meta-right">
-                <span class="exp-period">Jun 2025 – Jun 2026 (1 Year)</span>
+                <span class="exp-period">Jun 2025 – Jun 2026</span>
                 <span class="exp-chevron-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span>
               </div>
             </button>
             <div class="exp-accordion-body">
               <div class="exp-accordion-content">
-                <ul class="exp-bullets">
-                  <li>Architected and containerized a custom <strong>Flask SOAR dashboard</strong> using Docker Compose, hosting decoupled PostgreSQL, ClickHouse, and Redis instances integrated with Wazuh SIEM log pipelines and threat intelligence feeds (Shodan, AbuseIPDB, OpenCTI)—<strong>accelerating data querying by 50%</strong> over legacy Elasticsearch.</li>
-                  <li>Implemented background job workers and cron task schedulers using <strong>Python and Redis Pub/Sub</strong> for high-throughput log processing and asynchronous security alert operations.</li>
-                  <li>Designed and optimized analytical database queries in PostgreSQL and ClickHouse, reducing alert ingestion latencies and improving dashboard visualization load speeds for SOC analysts.</li>
-                </ul>
+                <div style="margin-bottom: 14px;">
+                  <h4 style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px;">Compliance & Security Engineer <span style="font-weight: 400; color: var(--text-dark-muted); font-size: 13px;">(Jan 2026 – Jun 2026 · 6 mos)</span></h4>
+                  <p style="font-size: 14px; color: var(--text-dark-muted); line-height: 1.5; margin-bottom: 8px;">Promoted to expand scope across both security engineering and compliance, bridging technical detection capabilities with regulatory and risk management requirements.</p>
+                  <ul class="exp-bullets">
+                    <li>Delivered security engineering & assessment support for a high-profile government client, including firewall implementation, Wazuh SIEM deployment, and vulnerability scanning.</li>
+                    <li>Supported risk assessments across infrastructure, conducted Data Protection Impact Assessments (DPIA), and maintained Records of Processing Activities (ROPA).</li>
+                    <li>Contributed to incident analysis, post-incident root cause reviews, and remediation across engineering teams.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4 style="font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px;">DevSecOps Intern <span style="font-weight: 400; color: var(--text-dark-muted); font-size: 13px;">(Jun 2025 – Dec 2025 · 7 mos)</span></h4>
+                  <p style="font-size: 14px; color: var(--text-dark-muted); line-height: 1.5; margin-bottom: 8px;">Risk & Compliance (RC) department: Engineered security monitoring, threat detection, and analytical pipelines.</p>
+                  <ul class="exp-bullets">
+                    <li>Engineered SIEM infrastructure using Wazuh (log ingestion, normalization, rule development) and threat intelligence workflows (OpenCTI, AlienVault OTX, Shodan, AbuseIPDB).</li>
+                    <li>Conducted vulnerability assessments and simulated attack scenarios manually & via automated scanners (BurpSuite Pro, OWASP ZAP).</li>
+                    <li>Developed security automation services using Python, Flask, ClickHouse, Redis, and PostgreSQL deployed via Docker Compose on Ubuntu Server, OPNsense firewalls, and WireGuard VPNs.</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- Lokatani -->
         <div class="exp-accordion-item card-light-frame">
           <div class="card-light-inner">
             <button class="exp-accordion-trigger" aria-expanded="false">
               <div class="exp-header-info">
-                <h3 class="exp-role">Project Lead & Full-Stack Architect (PBL)</h3>
-                <span class="exp-company">Lokatani — Jakarta, Indonesia (Hybrid)</span>
+                <h3 class="exp-role">Project Lead & System Architect (Capstone PBL)</h3>
+                <span class="exp-company">Lokatani Smart Greenhouse — Jakarta, Indonesia (Hybrid)</span>
               </div>
               <div class="exp-meta-right">
                 <span class="exp-period">Feb 2025 – Jul 2025</span>
@@ -237,10 +250,11 @@
             </button>
             <div class="exp-accordion-body">
               <div class="exp-accordion-content">
+                <p style="font-size: 14px; color: var(--text-dark-muted); line-height: 1.5; margin-bottom: 8px;">Executed a comprehensive Project-Based Learning (PBL) initiative in collaboration with Lokatani urban farming. Led a team of 4 to design, build, and deploy an IoT prototype solving manual monitoring bottlenecks.</p>
                 <ul class="exp-bullets">
-                  <li>Led a team of 4 to design and build an automated greenhouse telemetry portal, developing the Python Flask backend and Docker services deployed on <strong>Google Cloud Run</strong>.</li>
-                  <li>Designed and implemented <strong>MQTT sensor data ingestion pipelines</strong> and background telemetry cron schedulers, managing sensor state databases and actuator control interfaces.</li>
-                  <li>Coordinated Agile/Scrum sprints, translating system requirements into testable features and managing Git CI/CD deployment pipelines.</li>
+                  <li><strong>End-to-End Architecture:</strong> Designed complete system from ESP32 sensor nodes to Google Cloud Run microservices via MQTT, Docker, and SQLite.</li>
+                  <li><strong>Fullstack Implementation:</strong> Built the core backend in Python Flask and developed the web dashboard for real-time microclimate visualization.</li>
+                  <li><strong>Pilot Deployment & Outcome:</strong> Installed system at Lokatani facility for a 2-week pilot capturing real-time temperature, humidity, and light metrics with automated actuator control; delivered Proof of Concept (PoC) & comprehensive technical report.</li>
                 </ul>
               </div>
             </div>
@@ -366,7 +380,6 @@
       <div class="contact-card card-dark-frame">
         <div class="card-dark-inner">
           <div class="sdsn-footer-grid">
-            <!-- Left Column: Big animated links with arrow reveal on hover -->
             <div class="footer-nav-col">
               <span class="footer-nav-heading">Navigation</span>
               <h3 class="footer-big-link"><a href="#about">About <span class="link-arrow">→</span></a></h3>
@@ -377,7 +390,6 @@
               <h3 class="footer-big-link"><a href="#contact">Contact <span class="link-arrow">→</span></a></h3>
             </div>
 
-            <!-- Right Column: Direct details, message form, copy email, socials -->
             <div class="footer-info-col">
               <div>
                 <span class="section-tag section-tag-gold" style="margin-bottom: 12px;">Get In Touch</span>
