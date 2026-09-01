@@ -1,54 +1,91 @@
 /**
  * ANIMATIONS.CSS
- * Micro-interactions, hover lifts, sticker float keyframes, and scroll reveal animations.
+ * Micro-interactions, role rotator, photo slider from top-right, marquee, and accessibility motion rules.
  */
 
-/* Pulse dot for available status */
+/* Pulse dot for status */
 @keyframes pulseDot {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* Gentle floating for badges */
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
+
+.float-slow { animation: gentleFloat 5s ease-in-out infinite; }
+.float-delayed { animation: gentleFloat 6s ease-in-out infinite 1.5s; }
+
+/* Role Rotator Slide Animations */
+.role-text-target {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.role-text-target.role-exit {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+.role-text-target.role-enter {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* Photo Slider Animation (Sliding in from Right + Top) */
+@keyframes slideInTopRight {
   0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
-  }
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 8px rgba(16, 185, 129, 0);
+    opacity: 0;
+    transform: translate(50px, -40px) scale(0.94) rotate(4deg);
   }
   100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
   }
 }
 
-/* Gentle floating animation for retro badges */
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(1deg);
-  }
+.photo-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
-.float-slow {
-  animation: gentleFloat 5s ease-in-out infinite;
+.photo-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  animation: slideInTopRight 0.65s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+  z-index: 2;
 }
 
-.float-delayed {
-  animation: gentleFloat 6s ease-in-out infinite 1.5s;
+.photo-slide.prev-slide {
+  opacity: 0;
+  transform: translate(-30px, 20px) scale(0.96) rotate(-2deg);
+  z-index: 1;
 }
 
-/* Starburst subtle rotation */
-@keyframes starSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Infinite Marquee Scrolling */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
-.spin-slow {
-  animation: starSpin 24s linear infinite;
+.marquee-track {
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 /* Scroll reveal helper */
@@ -64,20 +101,18 @@
   transform: translateY(0);
 }
 
-/* Hover shine effect on dark frames */
-.card-dark-frame::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255, 203, 139, 0.08) 0%, transparent 60%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.5s ease;
-}
-
-.card-dark-frame:hover::after {
-  opacity: 1;
+/* Motion Sensitivity (Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-slow, .float-delayed, .marquee-track, .photo-slide.active {
+    animation: none !important;
+  }
+  .reveal-fade-up {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .photo-slide {
+    transition: opacity 0.2s ease !important;
+  }
 }

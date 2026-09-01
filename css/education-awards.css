@@ -1,0 +1,142 @@
+/**
+ * EDUCATION-AWARDS.CSS
+ * Education, GPA Magna Cum Laude badge, Honors & Professional Certifications with links.
+ */
+
+/* Education Section */
+.education-wrapper {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+}
+
+.education-card .card-dark-inner {
+  padding: 36px 32px;
+  gap: 16px;
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-light);
+}
+
+.edu-campus {
+  font-size: 16px;
+  color: var(--border-gold);
+  font-weight: 600;
+}
+
+.edu-details {
+  font-size: 14px;
+  color: var(--text-light-muted);
+  line-height: 1.65;
+}
+
+.gpa-card .card-light-inner {
+  padding: 32px 24px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.gpa-trophy-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--accent-red);
+}
+
+.gpa-score {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 54px;
+  font-weight: 700;
+  color: var(--accent-red);
+  line-height: 1;
+}
+
+.gpa-badge-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--text-dark);
+  color: var(--border-gold);
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+}
+
+/* Certifications & Honors */
+.awards-cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.award-item, .cert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(74, 35, 28, 0.18);
+}
+
+.award-item:last-child, .cert-item:last-child {
+  border-bottom: none;
+}
+
+.item-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--text-dark);
+  color: var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.award-details, .cert-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.award-title, .cert-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.award-issuer, .cert-issuer {
+  font-size: 13px;
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.cert-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: underline;
+  margin-top: 2px;
+}
+
+.cert-link-btn:hover {
+  color: var(--accent-red);
+}
+
+@media (max-width: 860px) {
+  .education-wrapper, .awards-cert-grid {
+    grid-template-columns: 1fr;
+  }
+}

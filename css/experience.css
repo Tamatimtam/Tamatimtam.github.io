@@ -1,0 +1,117 @@
+/**
+ * EXPERIENCE.CSS
+ * Work experience accordion dropdown list.
+ */
+
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.exp-accordion-item {
+  transition: var(--transition-smooth);
+}
+
+.exp-accordion-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+.exp-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.exp-company {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-red);
+}
+
+.exp-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.exp-period {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--text-dark);
+  color: var(--bg-canvas);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.exp-chevron-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(35, 24, 22, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.exp-accordion-item.is-open .exp-chevron-icon {
+  transform: rotate(180deg);
+  background: var(--accent-red);
+  color: #fff;
+}
+
+.exp-accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.exp-accordion-content {
+  padding-top: 18px;
+  margin-top: 14px;
+  border-top: 1px dashed rgba(74, 35, 28, 0.15);
+}
+
+.exp-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--text-dark-muted);
+  line-height: 1.6;
+}
+
+.exp-bullets li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent-red);
+  font-weight: bold;
+}

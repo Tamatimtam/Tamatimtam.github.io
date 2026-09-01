@@ -1,118 +1,63 @@
 /**
  * HERO.CSS
- * Hero Section matching the Ale Kirser 2-column split with espresso frame,
- * high-contrast serif italic headline, and interactive sticker pills.
+ * Hero Section: Pure standalone 3D card image on the left,
+ * clean typography, role rotator, and action pills on the right.
  */
 
 .hero-section {
   display: grid;
-  grid-template-columns: 1.05fr 1.35fr;
-  gap: 36px;
-  align-items: stretch;
+  grid-template-columns: 1.15fr 1.35fr;
+  gap: 40px;
+  align-items: center;
   min-height: 560px;
   position: relative;
 }
 
-/* --- Left Column: Hero Frame Card --- */
-.hero-visual-card {
+/* Left Column: Pure Standalone Image Container (No Background, No Extra Borders) */
+.hero-visual-wrap {
   position: relative;
   display: flex;
-}
-
-.hero-visual-card .card-dark-inner {
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  position: relative;
-  background-image: 
-    radial-gradient(circle at 50% 30%, rgba(255, 203, 139, 0.12) 0%, transparent 70%),
-    linear-gradient(180deg, rgba(35, 24, 22, 0.6) 0%, rgba(74, 35, 28, 0.8) 100%);
-}
-
-.hero-avatar-placeholder {
+  justify-content: center;
   width: 100%;
-  flex: 1;
-  min-height: 380px;
-  border-radius: var(--radius-subcard);
-  border: 2px dashed rgba(255, 203, 139, 0.4);
-  background: rgba(0, 0, 0, 0.25);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 24px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  transition: var(--transition-smooth);
+  max-width: 520px;
+  margin: 0 auto;
+  background: none;
+  border: none;
+  box-shadow: none;
 }
 
-.hero-avatar-placeholder:hover {
-  border-color: var(--border-gold);
-  background: rgba(0, 0, 0, 0.35);
+.hero-avatar-standalone {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  display: block;
+  background: none;
+  border: none;
+  filter: drop-shadow(0 20px 30px rgba(35, 24, 22, 0.25));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
 }
 
-.avatar-icon-wrap {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: rgba(255, 203, 139, 0.15);
-  border: 1.5px solid var(--border-gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--border-gold);
-  font-size: 32px;
+.hero-avatar-standalone:hover {
+  transform: translateY(-6px) scale(1.015);
+  filter: drop-shadow(0 28px 38px rgba(35, 24, 22, 0.35));
 }
 
-.avatar-caption {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--border-gold);
-}
-
-.avatar-subtext {
-  font-size: 13px;
-  color: var(--text-light-muted);
-  max-width: 240px;
-}
-
-/* Floating Stickers on Hero Frame */
-.hero-floating-badge-top {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 5;
-}
-
-.hero-floating-badge-bottom {
-  position: absolute;
-  bottom: 16px;
-  right: 16px;
-  z-index: 5;
-  background: var(--card-dark);
-  color: var(--border-gold);
-  border: 1.5px solid var(--border-gold);
-}
-
-/* --- Right Column: Hero Content & Typography --- */
+/* Right Column: Hero Content */
 .hero-content {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 24px;
-  padding: 12px 0;
+  gap: 20px;
+  padding: 8px 0;
 }
 
 .hero-meta-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .hero-title-group {
@@ -123,14 +68,14 @@
 
 .hero-greeting {
   font-family: var(--font-hand);
-  font-size: 28px;
+  font-size: 26px;
   color: var(--accent-red);
   transform: rotate(-2deg);
   display: inline-block;
 }
 
 .hero-headline {
-  font-size: clamp(40px, 5.5vw, 68px);
+  font-size: clamp(38px, 5.2vw, 64px);
   font-weight: 800;
   color: var(--text-dark);
   line-height: 1.05;
@@ -147,79 +92,59 @@
 
 .hero-role-title {
   font-family: var(--font-display);
-  font-size: clamp(18px, 2.2vw, 24px);
+  font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 700;
-  color: var(--text-dark-muted);
+  color: var(--text-dark);
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
 }
 
-.hero-role-title .role-tag {
-  background: var(--text-dark);
-  color: var(--bg-canvas);
-  padding: 4px 14px;
-  border-radius: var(--radius-pill);
-  font-size: 13px;
+.hero-role-title .role-prefix {
+  color: var(--text-dark-muted);
+}
+
+.hero-role-title .role-text-target {
+  color: var(--accent-red);
   font-weight: 700;
 }
 
 .hero-bio {
-  font-size: 17px;
+  font-size: 16px;
   color: var(--text-dark-muted);
   line-height: 1.65;
   max-width: 620px;
 }
 
-.hero-bio strong {
-  color: var(--text-dark);
-  font-weight: 600;
-}
-
-/* CTA Pill Buttons Row */
 .hero-cta-group {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding-top: 8px;
+  gap: 14px;
+  padding-top: 6px;
 }
 
-/* Quick Info Badges Row */
-.hero-specs-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-top: 12px;
-  border-top: 1.5px dashed rgba(74, 35, 28, 0.2);
-}
-
-.spec-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-dark-muted);
-}
-
-.spec-chip svg {
+.btn-icon-svg {
   width: 16px;
   height: 16px;
-  color: var(--accent-red);
+  display: inline-block;
+  vertical-align: middle;
 }
 
-/* Responsive */
 @media (max-width: 1024px) {
   .hero-section {
     grid-template-columns: 1fr;
     gap: 40px;
+    text-align: center;
   }
-  .hero-visual-card {
-    max-width: 520px;
+  .hero-meta-row, .hero-role-title, .hero-cta-group {
+    justify-content: center;
+  }
+  .hero-bio {
     margin: 0 auto;
-    width: 100%;
+  }
+  .hero-visual-wrap {
+    max-width: 440px;
   }
 }

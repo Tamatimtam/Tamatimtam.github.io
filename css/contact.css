@@ -1,100 +1,157 @@
 /**
  * CONTACT.CSS
- * Contact Section, Interactive CTA Card, 1-Click Copy Email Widget, and Footer.
+ * SDSN-Inspired CTA Footer: Two-column grid, large uppercase animated links
+ * with hover arrow transitions, quick links, message form, and social bar.
  */
 
 .contact-section {
-  position: relative;
+  padding-bottom: 40px;
 }
 
 .contact-card .card-dark-inner {
-  padding: 56px 48px;
-  gap: 40px;
-  align-items: center;
-  text-align: center;
-  background-image: 
-    radial-gradient(circle at 50% 20%, rgba(255, 203, 139, 0.1) 0%, transparent 60%),
-    linear-gradient(180deg, #231816 0%, #3D1C16 100%);
-}
-
-.contact-header {
+  padding: 48px 40px 32px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  max-width: 680px;
+  gap: 36px;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(255, 203, 139, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 90% 80%, rgba(241, 38, 57, 0.08) 0%, transparent 60%),
+    linear-gradient(180deg, var(--card-dark) 0%, var(--card-dark-inner) 100%);
 }
 
-.contact-headline {
-  font-size: clamp(36px, 4.5vw, 56px);
+/* SDSN Two-Column Footer Grid */
+.sdsn-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Left Column: Big Animated Navigation Links */
+.footer-nav-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-nav-heading {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--border-gold);
+  margin-bottom: 8px;
+}
+
+.footer-big-link {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.footer-big-link a {
   color: var(--text-light);
-  line-height: 1.1;
-}
-
-.contact-subtext {
-  font-size: 17px;
-  color: var(--text-light-muted);
-}
-
-/* 1-Click Email Copy Pill Bar */
-.email-copy-bar {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid var(--border-gold);
+  gap: 8px;
+  transition: color var(--transition-fast), transform var(--transition-smooth);
+}
+
+.footer-big-link a .link-arrow {
+  opacity: 0;
+  transform: translateX(-12px);
+  color: var(--accent-red);
+  transition: opacity var(--transition-fast), transform var(--transition-smooth);
+}
+
+.footer-big-link a:hover {
+  color: var(--border-gold);
+  transform: translateX(10px);
+}
+
+.footer-big-link a:hover .link-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Right Column: Information, Message Form, & Socials */
+.footer-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer-contact-desc {
+  font-size: 15px;
+  color: var(--text-light-muted);
+  line-height: 1.6;
+}
+
+/* 1-Click Email Action Bar */
+.email-copy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 203, 139, 0.3);
   border-radius: var(--radius-pill);
-  padding: 8px 12px 8px 24px;
-  box-shadow: var(--shadow-card-dark);
+  padding: 8px 10px 8px 20px;
   transition: var(--transition-smooth);
 }
 
 .email-copy-bar:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: #FFFFFF;
+  border-color: var(--border-gold);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .email-address-text {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  color: var(--text-light);
-  font-weight: 500;
+  font-family: var(--font-code);
+  font-size: 14px;
+  color: var(--border-gold);
+  font-weight: 700;
 }
 
 .btn-copy-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
   background: var(--border-gold);
   color: var(--card-dark);
-  padding: 8px 18px;
-  border-radius: var(--radius-pill);
   font-family: var(--font-display);
+  font-size: 12px;
   font-weight: 700;
-  font-size: 13px;
+  border: none;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  transition: var(--transition-bounce);
+  transition: var(--transition-smooth);
 }
 
 .btn-copy-action:hover {
-  background: #FFFFFF;
-  transform: scale(1.05);
+  background: var(--accent-red);
+  color: var(--text-light);
+  transform: scale(1.04);
 }
 
-/* Contact Form Grid */
+.btn-copy-action svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Compact Contact Message Form */
 .contact-form {
-  width: 100%;
-  max-width: 620px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  text-align: left;
+  gap: 12px;
 }
 
 .form-row-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 12px;
 }
 
 .form-group {
@@ -104,88 +161,85 @@
 }
 
 .form-label {
-  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 700;
-  color: var(--border-gold);
+  font-weight: 600;
+  color: var(--text-light-muted);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .form-input, .form-textarea {
   width: 100%;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1.5px solid rgba(255, 203, 139, 0.3);
-  border-radius: var(--radius-sm);
-  padding: 14px 18px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 203, 139, 0.25);
+  border-radius: 12px;
   color: var(--text-light);
-  font-size: 15px;
+  font-family: var(--font-sans);
+  font-size: 14px;
   transition: var(--transition-smooth);
 }
 
 .form-input:focus, .form-textarea:focus {
+  outline: none;
   border-color: var(--border-gold);
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 15px rgba(255, 203, 139, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 203, 139, 0.15);
 }
 
 .form-textarea {
-  min-height: 120px;
+  min-height: 76px;
   resize: vertical;
 }
 
 .btn-submit-message {
-  align-self: center;
-  width: 100%;
-  max-width: 280px;
-  margin-top: 8px;
+  align-self: flex-start;
+  cursor: pointer;
 }
 
-/* Social Dock in CTA */
-.contact-social-links {
+/* Social Row (SDSN style) */
+.footer-socials-row {
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-top: 20px;
-  border-top: 1px dashed rgba(255, 203, 139, 0.2);
-  width: 100%;
-  max-width: 620px;
+  padding-top: 8px;
 }
 
-/* Footer Bottom Note */
-.site-footer {
-  text-align: center;
-  padding: 24px 0 0;
+.footer-socials-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--border-gold);
+  text-transform: uppercase;
+}
+
+/* Bottom Bar */
+.footer-bottom-bar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 203, 139, 0.2);
+  padding-top: 20px;
+  font-size: 13px;
+  color: var(--text-light-muted);
 }
 
-.footer-copy {
-  font-size: 14px;
-  color: var(--text-dark-muted);
+.footer-location-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--border-gold);
 }
 
-.footer-signature {
-  font-family: var(--font-hand);
-  font-size: 24px;
-  color: var(--accent-red);
-}
-
-@media (max-width: 768px) {
-  .contact-card .card-dark-inner {
-    padding: 36px 20px;
-    gap: 28px;
+@media (max-width: 900px) {
+  .sdsn-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
   .form-row-2 {
     grid-template-columns: 1fr;
-  }
-  .email-copy-bar {
-    flex-direction: column;
-    padding: 14px;
-    width: 100%;
   }
 }
