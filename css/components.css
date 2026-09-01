@@ -280,27 +280,34 @@
 }
 
 /* ==========================================================================
-   5. Interactive Project Modal
+   5. Interactive Project & PDF Modals
    ========================================================================== */
+body.modal-open {
+  overflow: hidden !important;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(18, 12, 11, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(18, 12, 11, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 20px;
   opacity: 0;
   visibility: hidden;
-  transition: var(--transition-smooth);
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
+.modal-backdrop.open,
 .modal-backdrop.active {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 .modal-container {
@@ -311,11 +318,12 @@
   max-width: 760px;
   max-height: 90vh;
   overflow-y: auto;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-  transform: translateY(20px) scale(0.95);
-  transition: var(--transition-bounce);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
 }
 
+.modal-backdrop.open .modal-container,
 .modal-backdrop.active .modal-container {
   transform: translateY(0) scale(1);
 }
@@ -323,14 +331,14 @@
 .modal-inner {
   border: 2px solid var(--border-gold);
   border-radius: var(--radius-card-inner);
-  padding: 40px;
+  padding: 36px;
   color: var(--text-light);
   position: relative;
 }
 
 .modal-inner .exp-bullets li {
   color: var(--text-light-muted);
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.6;
 }
 
@@ -340,10 +348,10 @@
 
 .modal-close-btn {
   position: absolute;
-  top: 24px;
-  right: 24px;
-  width: 38px;
-  height: 38px;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: rgba(255, 203, 139, 0.15);
   border: 1px solid var(--border-gold);
@@ -352,8 +360,10 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 20px;
+  font-size: 18px;
+  font-weight: bold;
   transition: var(--transition-smooth);
+  z-index: 5;
 }
 
 .modal-close-btn:hover {
@@ -361,6 +371,56 @@
   color: #fff;
   border-color: var(--accent-red);
   transform: rotate(90deg);
+}
+
+/* Specific PDF Modal Styles */
+.pdf-modal-container {
+  max-width: 1060px;
+  height: 90vh;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-modal-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px 28px;
+  gap: 16px;
+}
+
+.pdf-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-right: 44px; /* clearance for close button */
+}
+
+.pdf-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-frame-wrapper {
+  flex: 1;
+  width: 100%;
+  min-height: 350px;
+  background: #1a1211;
+  border: 1.5px solid rgba(255, 203, 139, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
 }
 
 /* ==========================================================================

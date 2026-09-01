@@ -1,42 +1,129 @@
 /**
  * PROJECTS.CSS
- * Featured projects grid and card styling.
+ * Selected Works: Visual hero cards with smooth hover lift,
+ * image banner scaling, and quick action buttons.
  */
+
+.projects-section {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
 }
 
+/* Project Card Outer Frame */
 .project-card {
-  transition: var(--transition-bounce);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  cursor: pointer;
+}
+
+.project-card .card-dark-inner {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   height: 100%;
 }
 
 .project-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
 }
 
-.project-card .card-dark-inner {
-  padding: 32px 28px;
+.project-card:hover .card-dark-inner {
+  border-color: var(--border-gold);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Top Banner Image Container */
+.project-banner-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #110B0A;
+  border-bottom: 1.5px solid var(--border-gold);
+}
+
+.project-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+}
+
+.project-card:hover .project-banner-img {
+  transform: scale(1.05);
+}
+
+.project-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(35, 24, 22, 0.85) 0%, transparent 60%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 16px;
+  opacity: 0.9;
+  transition: opacity var(--transition-fast);
+}
+
+.project-banner-badge {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--card-dark);
+  background: var(--border-gold);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.project-banner-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: var(--transition-smooth);
+}
+
+.project-card:hover .project-banner-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Content Area */
+.project-card-body {
+  padding: 24px 24px 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  flex: 1;
+  gap: 16px;
 }
 
 .project-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .project-badge-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
 }
 
 .project-category {
@@ -44,39 +131,115 @@
   font-size: 12px;
   font-weight: 700;
   color: var(--border-gold);
-  letter-spacing: 0.06em;
   text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .project-year {
+  font-family: var(--font-code);
   font-size: 12px;
   color: var(--text-light-muted);
-  font-family: var(--font-mono);
 }
 
 .project-name {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 800;
   color: var(--text-light);
+  line-height: 1.2;
 }
 
 .project-desc {
   font-size: 14px;
-  color: var(--text-light-muted);
   line-height: 1.6;
+  color: var(--text-light-muted);
 }
 
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  padding-top: 4px;
+}
+
+.tech-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--border-gold);
+  background: rgba(255, 203, 139, 0.1);
+  border: 1px solid rgba(255, 203, 139, 0.2);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
 }
 
 .project-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
   border-top: 1px solid rgba(255, 203, 139, 0.15);
+}
+
+/* Interactive Gallery inside Modal */
+.modal-gallery-wrapper {
+  margin: 16px 0 24px;
+  background: #110B0A;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-gold);
+  overflow: hidden;
+  position: relative;
+}
+
+.modal-gallery-img-box {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #0D0706;
+}
+
+.modal-gallery-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(35, 24, 22, 0.95);
+  border-top: 1px solid rgba(255, 203, 139, 0.2);
+}
+
+.modal-gallery-caption {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--border-gold);
+}
+
+.modal-gallery-btn {
+  background: var(--card-dark);
+  border: 1px solid var(--border-gold);
+  color: var(--border-gold);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.modal-gallery-btn:hover {
+  background: var(--border-gold);
+  color: var(--card-dark);
+}
+
+@media (max-width: 860px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
 }

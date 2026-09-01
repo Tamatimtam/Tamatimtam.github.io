@@ -9,12 +9,14 @@ import { initExperienceAccordion } from './experience-accordion.js';
 import { initProjectModal } from './project-modal.js';
 import { initContactForm } from './contact-form.js';
 import { initScrollEffects } from './scroll-effects.js';
+import { initCertificatesMarquee } from './certificates.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initRoleRotator();
   initPhotoSlider();
   initExperienceAccordion();
   initProjectModal();
+  initCertificatesMarquee();
   initContactForm();
   initScrollEffects();
   

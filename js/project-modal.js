@@ -1,151 +1,314 @@
 /**
  * PROJECT-MODAL.JS
- * Manages detailed modal views for featured projects.
+ * Interactive deep-dive modal dialog with architecture highlights,
+ * NDA request email triggers, Lokatani slideshow gallery, and inline PDF reader.
  */
 
-export const projectData = {
+const projectData = {
   soar: {
-    title: "SOAR DASHBOARD",
-    subtitle: "Security Orchestration & Threat Intelligence Platform",
-    category: "DevSecOps & Fullstack",
-    period: "2025 - Present",
-    overview: "Architected a custom Flask SOAR dashboard containerized with Docker Compose. Decoupled analytical ClickHouse and PostgreSQL pipelines integrated with Wazuh SIEM and threat intelligence feeds (Shodan, AbuseIPDB, OpenCTI).",
+    category: "Security SOAR & SIEM",
+    title: "SOAR Security Dashboard",
+    subtitle: "Enterprise Threat Orchestration & ClickHouse Analytics (Under NDA)",
+    overview: "Architected and containerized a high-throughput security orchestration and automated response (SOAR) dashboard integrated with Wazuh SIEM, ClickHouse, and threat intelligence feeds. Accelerated analytical queries by 50% over legacy Elasticsearch while supporting asynchronous incident triage.",
     highlights: [
-      "Accelerated data querying by 50% over legacy Elasticsearch by implementing ClickHouse column-oriented database.",
-      "Implemented background job workers and cron schedulers with Python & Redis Pub/Sub for high-throughput security alert ingestion.",
-      "Engineered secure, modular REST APIs with role-based access control for SOC analysts."
+      "Integrated Wazuh SIEM log pipelines, normalizers, and custom detection rule sets.",
+      "Threat intelligence enrichment via OpenCTI, AlienVault OTX, Shodan, and AbuseIPDB.",
+      "Engineered decoupled background task workers using Python, Redis Pub/Sub, and ClickHouse.",
+      "Full infrastructure containerization using Docker Compose on Ubuntu Server with OPNsense firewalls."
     ],
-    stack: ["Python", "Flask", "PostgreSQL", "ClickHouse", "Redis", "Docker", "Wazuh API", "Shodan"],
-    links: {
-      github: "https://github.com/Tamatimtam",
-      demo: "#"
-    }
+    stack: ["Python", "Flask", "ClickHouse", "Wazuh SIEM", "Redis Pub/Sub", "PostgreSQL", "Docker", "OpenCTI"],
+    isNda: true,
+    inquiryEmail: "mailto:pratamasiregar.business@gmail.com?subject=Inquiry%20Regarding%20SOAR%20Dashboard%20Architecture"
   },
   sdsn: {
-    title: "SDSN Southeast Asia Portal",
-    subtitle: "Interactive Sustainable Development Footprint Portal",
-    category: "Full Stack & Interactive UX",
-    period: "2026 - Present",
-    overview: "Partnered directly with SDSN regional directors to migrate their legacy footprint to a high-fidelity standalone Next.js portal (sdsnindonesia.org) with dynamic REST API integrations and rich storytelling.",
+    category: "Interactive Web Portal",
+    title: "SDSN Southeast Asia",
+    subtitle: "Sustainable Development Solutions Network Portal",
+    overview: "Standalone Next.js portal built for SDSN Indonesia to empower regional sustainable development policy initiatives with interactive storytelling, 2D physics simulations, and responsive telemetry visualization.",
     highlights: [
-      "Engineered interactive policy data storytelling using Lenis (smooth scroll), Matter.js (2D physics), and GSAP ScrollTrigger.",
-      "Optimized REST API data fetching, asset pipelines, and SSR rendering, achieving 30%+ faster page load speeds.",
-      "Delivered fully responsive, accessible design aligned with UN SDG visual standards."
+      "Interactive SDG data storytelling powered by Matter.js 2D physics and GSAP ScrollTrigger.",
+      "Modular REST API data ingestion with optimized server-side rendering and asset pipelines.",
+      "Achieved 30%+ faster page load speeds and smooth navigation with Lenis smooth scroll."
     ],
-    stack: ["Next.js", "TypeScript", "GSAP ScrollTrigger", "Matter.js", "Lenis", "REST APIs"],
-    links: {
-      github: "https://github.com/Tamatimtam",
-      demo: "https://sdsnindonesia.org"
-    }
+    stack: ["Next.js 14", "TypeScript", "GSAP ScrollTrigger", "Matter.js", "Lenis", "Vanilla CSS", "REST APIs"],
+    githubUrl: "https://github.com/Tamatimtam/SDSN",
+    demoUrl: "https://sdsnindonesia.org"
   },
   lokagrow: {
-    title: "LokaGrow (IoT Greenhouse)",
-    subtitle: "Automated Greenhouse Telemetry & Actuator Portal",
-    category: "IoT & Cloud Architecture",
-    period: "2025",
-    overview: "Led a team of 4 to design and build an automated greenhouse telemetry portal. Developed Python Flask backend and Docker microservices deployed on Google Cloud Run.",
+    category: "IoT & Cloud Automation",
+    title: "LokaGrow Smart Greenhouse",
+    subtitle: "Automated Telemetry & Microclimate Actuator Network (Capstone PBL)",
+    overview: "End-to-end IoT monitoring and automated greenhouse control system engineered in collaboration with Lokatani urban farming. Captures real-time temperature, humidity, and light metrics to automate misting and airflow actuators.",
     highlights: [
-      "Built real-time MQTT sensor data ingestion pipelines and background telemetry cron schedulers.",
-      "Managed sensor state databases and actuator control interfaces with ESP32 hardware integrations.",
-      "Coordinated Agile/Scrum sprints and established Git CI/CD automated deployment pipelines."
+      "Engineered ESP32 microcontroller telemetry pipelines communicating via MQTT protocols.",
+      "Deployed Python Flask backend and telemetry microservices as Docker containers on Google Cloud Run.",
+      "Successfully completed a 2-week intensive pilot at Lokatani's facility, delivering a validated PoC."
     ],
-    stack: ["Python", "Flask", "Docker", "GCP Cloud Run", "MQTT", "ESP32", "CI/CD"],
-    links: {
-      github: "https://github.com/Tamatimtam",
-      demo: "#"
-    }
+    stack: ["Google Cloud Run", "Python Flask", "MQTT", "ESP32", "Docker", "SQLite", "Vanilla JS"],
+    githubUrl: "https://github.com/Tamatimtam/Lokatech-Greenhouse-Monitoring",
+    pdfUrl: "assets/docs/Loka.pdf",
+    pdfTitle: "LokaGrow Smart Greenhouse — Technical Report",
+    gallery: [
+      { file: "Hardware Architecture.jpeg", caption: "Hardware Architecture & Microcontroller Schematics" },
+      { file: "1764809608807System Architecture.jpeg", caption: "End-to-End System & Cloud Architecture" },
+      { file: "Main Monitoring Dashboard.jpeg", caption: "Main Real-time Telemetry Dashboard" },
+      { file: "Mobile Dashboard page.jpeg", caption: "Mobile Responsive Monitoring View" },
+      { file: "Detailed Plants Stats Page.jpeg", caption: "Detailed Plant Microclimate Statistics" },
+      { file: "Functional Testing di Lokasi Greenhouse.jpeg", caption: "Functional Testing at Greenhouse Facility" },
+      { file: "Foto Tim Setelah Selesai Pemasangan.jpeg", caption: "Capstone Engineering Team on Deployment" }
+    ]
   },
   kertasfolio: {
+    category: "Fullstack Web Application",
     title: "KertasFolio",
-    subtitle: "High-Performance Document Generator & Dynamic Renderer",
-    category: "Frontend & Web Apps",
-    period: "2025",
-    overview: "Fullstack web application built with Next.js & TypeScript for rapid document generation and interactive state handling. Designed modular REST APIs and optimized dynamic print rendering pipelines.",
+    subtitle: "Tactile WYSIWYG Document & CV Builder",
+    overview: "Print-paper styled fullstack document and CV builder built with Next.js, featuring client-side IndexedDB persistence, tactile typography, and local REST API capabilities.",
     highlights: [
-      "Zero-latency offline document persistence using client-side IndexedDB.",
-      "Engineered pixel-perfect dynamic print-to-PDF rendering with Vanilla CSS styling.",
-      "Clean architecture with reusable component patterns and strict TypeScript types."
+      "WYSIWYG live layout engine with dynamic print-to-PDF rendering pipelines.",
+      "Client-side persistence using IndexedDB for seamless offline-first document editing.",
+      "Zero UI library bloat—crafted with pure Vanilla CSS and semantic components."
     ],
-    stack: ["Next.js", "TypeScript", "REST APIs", "IndexedDB", "Vanilla CSS"],
-    links: {
-      github: "https://github.com/Tamatimtam",
-      demo: "#"
-    }
+    stack: ["Next.js", "TypeScript", "IndexedDB", "Vanilla CSS", "PDF Engine"],
+    githubUrl: "https://github.com/Tamatimtam/KertasFolio",
+    demoUrl: "https://kertasfolio.vercel.app/"
   }
 };
 
 export function initProjectModal() {
-  const modalBackdrop = document.getElementById("projectModal");
-  if (!modalBackdrop) return;
-
+  // Project Details Modal Elements
+  const projectModal = document.getElementById("projectModal");
+  const closeBtn = document.getElementById("modalCloseBtn");
+  const modalCategory = document.getElementById("modalCategory");
   const modalTitle = document.getElementById("modalTitle");
   const modalSubtitle = document.getElementById("modalSubtitle");
-  const modalCategory = document.getElementById("modalCategory");
   const modalOverview = document.getElementById("modalOverview");
   const modalHighlights = document.getElementById("modalHighlights");
   const modalStack = document.getElementById("modalStack");
-  const modalGithub = document.getElementById("modalGithub");
-  const modalDemo = document.getElementById("modalDemo");
-  const closeBtn = document.getElementById("modalCloseBtn");
+  const modalActions = document.getElementById("modalActionsArea");
+  const modalExtraSection = document.getElementById("modalExtraSection");
 
-  function openModal(projectId) {
-    const data = projectData[projectId];
-    if (!data) return;
+  // Inline PDF Modal Elements
+  const pdfModal = document.getElementById("pdfModal");
+  const pdfModalCloseBtn = document.getElementById("pdfModalCloseBtn");
+  const pdfViewerFrame = document.getElementById("pdfViewerFrame");
+  const pdfModalTitle = document.getElementById("pdfModalTitle");
+  const pdfDownloadLink = document.getElementById("pdfDownloadLink");
+  const pdfNewTabLink = document.getElementById("pdfNewTabLink");
 
-    if (modalTitle) modalTitle.textContent = data.title;
-    if (modalSubtitle) modalSubtitle.textContent = data.subtitle;
-    if (modalCategory) modalCategory.textContent = `${data.category} • ${data.period}`;
-    if (modalOverview) modalOverview.textContent = data.overview;
-
-    if (modalHighlights) {
-      modalHighlights.innerHTML = data.highlights
-        .map(hl => `<li>${hl}</li>`)
-        .join("");
-    }
-
-    if (modalStack) {
-      modalStack.innerHTML = data.stack
-        .map(tech => `<span class="tech-badge">${tech}</span>`)
-        .join("");
-    }
-
-    if (modalGithub) modalGithub.href = data.links.github || "https://github.com/Tamatimtam";
-    if (modalDemo) {
-      if (data.links.demo && data.links.demo !== "#") {
-        modalDemo.href = data.links.demo;
-        modalDemo.style.display = "inline-flex";
-      } else {
-        modalDemo.style.display = "none";
-      }
-    }
-
-    modalBackdrop.classList.add("active");
-    document.body.style.overflow = "hidden";
+  function isAnyModalOpen() {
+    const isProjOpen = projectModal && (projectModal.classList.contains("open") || projectModal.classList.contains("active"));
+    const isPdfOpen = pdfModal && (pdfModal.classList.contains("open") || pdfModal.classList.contains("active"));
+    return isProjOpen || isPdfOpen;
   }
 
-  function closeModal() {
-    modalBackdrop.classList.remove("active");
-    document.body.style.overflow = "";
+  function syncBodyScrollLock() {
+    if (isAnyModalOpen()) {
+      document.body.classList.add("modal-open");
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.classList.remove("modal-open");
+      document.body.style.overflow = "";
+    }
   }
 
-  // Attach triggers
+  // Open Project Details Modal
+  function openProjectModal(projectKey) {
+    const data = projectData[projectKey];
+    if (!data || !projectModal) return;
+
+    modalCategory.textContent = data.category;
+    modalTitle.textContent = data.title;
+    modalSubtitle.textContent = data.subtitle;
+    modalOverview.textContent = data.overview;
+
+    modalHighlights.innerHTML = data.highlights
+      .map(item => `<li>${item}</li>`)
+      .join("");
+
+    modalStack.innerHTML = data.stack
+      .map(tech => `<span class="tech-badge" style="font-size: 13px; padding: 4px 10px;">${tech}</span>`)
+      .join("");
+
+    // Render Gallery if project has photos (e.g. LokaGrow)
+    if (data.gallery && data.gallery.length > 0) {
+      let gIdx = 0;
+      modalExtraSection.innerHTML = `
+        <div style="margin-bottom: 24px;">
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--text-light-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Hardware & Deployment Gallery (${data.gallery.length} Photos)</h4>
+          <div class="modal-gallery-wrapper">
+            <div class="modal-gallery-img-box">
+              <img id="modalGalleryImg" src="assets/images/lokatani/${data.gallery[0].file}" alt="Lokatani Photo" class="modal-gallery-img">
+            </div>
+            <div class="modal-gallery-bar">
+              <span class="modal-gallery-caption" id="modalGalleryCaption">${data.gallery[0].caption}</span>
+              <div style="display: flex; gap: 8px;">
+                <button class="modal-gallery-btn" id="mGalPrev" aria-label="Previous image">←</button>
+                <button class="modal-gallery-btn" id="mGalNext" aria-label="Next image">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const imgEl = document.getElementById("modalGalleryImg");
+      const capEl = document.getElementById("modalGalleryCaption");
+      
+      document.getElementById("mGalPrev")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        gIdx = (gIdx - 1 + data.gallery.length) % data.gallery.length;
+        imgEl.src = `assets/images/lokatani/${data.gallery[gIdx].file}`;
+        capEl.textContent = data.gallery[gIdx].caption;
+      });
+      
+      document.getElementById("mGalNext")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        gIdx = (gIdx + 1) % data.gallery.length;
+        imgEl.src = `assets/images/lokatani/${data.gallery[gIdx].file}`;
+        capEl.textContent = data.gallery[gIdx].caption;
+      });
+    } else {
+      modalExtraSection.innerHTML = "";
+    }
+
+    // Dynamic Action Buttons
+    let actionsHtml = "";
+    if (data.isNda) {
+      actionsHtml += `
+        <a href="${data.inquiryEmail}" class="btn-pill btn-pill-primary">
+          <span>Request Details via Email (NDA)</span>
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      `;
+    }
+    if (data.githubUrl) {
+      actionsHtml += `
+        <a href="${data.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-gold">
+          <span>View GitHub Repo</span>
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      `;
+    }
+    if (data.pdfUrl) {
+      actionsHtml += `
+        <button type="button" class="btn-pill btn-pill-primary" id="modalOpenPdfBtn" data-pdf-src="${data.pdfUrl}" data-pdf-name="${data.pdfTitle || 'Technical Report'}">
+          <span>Read PDF Report (Modal)</span>
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </button>
+      `;
+    }
+    if (data.demoUrl) {
+      actionsHtml += `
+        <a href="${data.demoUrl}" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary">
+          <span>Live Demonstration</span>
+          <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      `;
+    }
+
+    modalActions.innerHTML = actionsHtml;
+
+    // Connect modal internal PDF button
+    document.getElementById("modalOpenPdfBtn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openPdfModal(data.pdfUrl, data.pdfTitle || "Technical Report");
+    });
+
+    projectModal.classList.add("open", "active");
+    syncBodyScrollLock();
+  }
+
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove("open", "active");
+    syncBodyScrollLock();
+  }
+
+  // Open Inline PDF Reader Modal
+  function openPdfModal(pdfUrl, title = "Technical Report (PDF)") {
+    if (!pdfModal) return;
+    if (pdfViewerFrame) pdfViewerFrame.src = pdfUrl;
+    if (pdfModalTitle) pdfModalTitle.textContent = title;
+    if (pdfDownloadLink) pdfDownloadLink.href = pdfUrl;
+    if (pdfNewTabLink) pdfNewTabLink.href = pdfUrl;
+
+    pdfModal.classList.add("open", "active");
+    syncBodyScrollLock();
+  }
+
+  function closePdfModal() {
+    if (!pdfModal) return;
+    pdfModal.classList.remove("open", "active");
+    if (pdfViewerFrame) pdfViewerFrame.src = "";
+    syncBodyScrollLock();
+  }
+
+  // 1. Hook up all elements with data-modal-project attribute
   document.querySelectorAll("[data-modal-project]").forEach(btn => {
     btn.addEventListener("click", (e) => {
-      e.preventDefault();
-      const projectId = btn.getAttribute("data-modal-project");
-      openModal(projectId);
+      e.stopPropagation();
+      const projectKey = btn.getAttribute("data-modal-project");
+      openProjectModal(projectKey);
     });
   });
 
-  if (closeBtn) closeBtn.addEventListener("click", closeModal);
-
-  modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) closeModal();
+  // 2. Hook up entire project cards to open modal when clicked
+  document.querySelectorAll(".project-card").forEach(card => {
+    card.addEventListener("click", (e) => {
+      // Don't trigger if clicked on a direct interactive link/button that already handled it
+      if (e.target.closest("a") || e.target.closest("button")) return;
+      
+      const modalBtn = card.querySelector("[data-modal-project]");
+      if (modalBtn) {
+        const projectKey = modalBtn.getAttribute("data-modal-project");
+        openProjectModal(projectKey);
+      }
+    });
   });
 
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modalBackdrop.classList.contains("active")) {
-      closeModal();
+  // 3. Hook up all inline PDF reader trigger buttons
+  document.querySelectorAll("[data-open-pdf]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const pdfPath = btn.getAttribute("data-open-pdf");
+      const pdfTitle = btn.getAttribute("data-pdf-title") || "Technical Report";
+      openPdfModal(pdfPath, pdfTitle);
+    });
+  });
+
+  // 4. Modal Close Event Listeners
+  closeBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeProjectModal();
+  });
+
+  projectModal?.addEventListener("click", (e) => {
+    if (e.target === projectModal) closeProjectModal();
+  });
+
+  pdfModalCloseBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closePdfModal();
+  });
+
+  pdfModal?.addEventListener("click", (e) => {
+    if (e.target === pdfModal) closePdfModal();
+  });
+
+  // 5. Global Escape Key & Visibility Handling
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (pdfModal && (pdfModal.classList.contains("open") || pdfModal.classList.contains("active"))) {
+        closePdfModal();
+      } else if (projectModal && (projectModal.classList.contains("open") || projectModal.classList.contains("active"))) {
+        closeProjectModal();
+      }
+    }
+  });
+
+  // Safety: reset scroll lock if page is unfocused or tab hidden without an open modal
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && !isAnyModalOpen()) {
+      syncBodyScrollLock();
     }
   });
 }

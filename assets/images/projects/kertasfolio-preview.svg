@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="kfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D2422"/>
+      <stop offset="100%" stop-color="#1A1413"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#kfBg)"/>
+  
+  <!-- Editor Interface -->
+  <rect x="30" y="25" width="580" height="310" rx="16" fill="#181211" stroke="#FFCB8B" stroke-width="1.5" stroke-opacity="0.35"/>
+  <circle cx="55" cy="48" r="5" fill="#F12639"/>
+  <circle cx="72" cy="48" r="5" fill="#FFCB8B"/>
+  <circle cx="89" cy="48" r="5" fill="#52B788"/>
+  <text x="110" y="52" fill="#FFCB8B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12">KertasFolio • Tactile Document Builder</text>
+
+  <!-- Left Sidebar Controls -->
+  <rect x="50" y="75" width="150" height="235" rx="10" fill="#241B1A" stroke="#FFCB8B" stroke-width="1" stroke-opacity="0.15"/>
+  <rect x="65" y="95" width="120" height="24" rx="6" fill="#FFCB8B" fill-opacity="0.15"/>
+  <text x="75" y="111" fill="#FFCB8B" font-size="11">Layout Templates</text>
+  <rect x="65" y="130" width="120" height="24" rx="6" fill="rgba(255,255,255,0.05)"/>
+  <text x="75" y="146" fill="#E8D5C4" font-size="11">IndexedDB Sync</text>
+  <rect x="65" y="165" width="120" height="24" rx="6" fill="rgba(255,255,255,0.05)"/>
+  <text x="75" y="181" fill="#E8D5C4" font-size="11">PDF Print Pipeline</text>
+
+  <!-- Main Canvas Sheet (Paper Sheet Mockup) -->
+  <rect x="220" y="65" width="370" height="255" rx="8" fill="#FFF7E7" filter="drop-shadow(0 10px 20px rgba(0,0,0,0.5))"/>
+  <rect x="245" y="90" width="180" height="16" rx="4" fill="#231816"/>
+  <rect x="245" y="115" width="120" height="8" rx="2" fill="#F12639"/>
+  
+  <rect x="245" y="140" width="320" height="6" rx="2" fill="#C4B4A5"/>
+  <rect x="245" y="155" width="300" height="6" rx="2" fill="#C4B4A5"/>
+  <rect x="245" y="170" width="280" height="6" rx="2" fill="#C4B4A5"/>
+
+  <rect x="245" y="195" width="140" height="12" rx="3" fill="#231816"/>
+  <rect x="245" y="215" width="320" height="6" rx="2" fill="#C4B4A5"/>
+  <rect x="245" y="230" width="260" height="6" rx="2" fill="#C4B4A5"/>
+  <rect x="245" y="245" width="290" height="6" rx="2" fill="#C4B4A5"/>
+</svg>
