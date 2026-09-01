@@ -115,5 +115,29 @@
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .about-bio-card .card-light-inner {
+    padding: 28px 20px;
+  }
+  .photo-slider-card .card-dark-inner {
+    padding: 10px;
+    min-height: 280px;
+  }
+  .photo-slider-wrapper {
+    min-height: 260px;
+  }
+  .marquee-wrapper {
+    padding: 12px 0;
+    margin: 12px 0 20px;
+  }
+  .marquee-chip {
+    padding: 6px 14px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .marquee-brand-img {
+    width: 18px;
+    height: 18px;
   }
 }

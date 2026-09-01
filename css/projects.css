@@ -239,7 +239,29 @@
 }
 
 @media (max-width: 860px) {
+  .projects-section {
+    gap: 24px;
+  }
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .project-card-body {
+    padding: 20px 18px 22px;
+    gap: 14px;
+  }
+  .project-name {
+    font-size: 20px;
+  }
+  .project-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  .project-actions {
+    gap: 8px;
+  }
+  .project-actions .btn-pill {
+    padding: 8px 14px;
+    font-size: 12.5px;
   }
 }

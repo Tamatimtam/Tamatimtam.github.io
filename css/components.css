@@ -264,18 +264,27 @@
 @media (max-width: 860px) {
   .floating-nav {
     top: auto;
-    bottom: 20px;
+    bottom: max(16px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     right: auto;
     width: max-content;
-    max-width: calc(100vw - 32px);
+    max-width: calc(100vw - 24px);
     overflow-x: auto;
-    padding: 6px 6px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding: 5px 6px;
+    gap: 4px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.75);
+    z-index: 100;
+  }
+  .floating-nav::-webkit-scrollbar {
+    display: none;
   }
   .nav-link {
-    padding: 6px 12px;
+    padding: 7px 12px;
     font-size: 12px;
+    white-space: nowrap;
   }
 }
 
@@ -421,6 +430,43 @@ body.modal-open {
   height: 100%;
   border: none;
   display: block;
+}
+
+@media (max-width: 768px) {
+  .modal-backdrop {
+    padding: 10px;
+    align-items: center;
+  }
+  .modal-container {
+    max-height: 92vh;
+    border-radius: 18px;
+    padding: 4px;
+  }
+  .modal-inner {
+    padding: 24px 18px 20px;
+    border-radius: 14px;
+  }
+  .modal-close-btn {
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+  .pdf-modal-container {
+    height: 92vh;
+  }
+  .pdf-modal-inner {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+  .pdf-modal-header {
+    padding-right: 36px;
+    gap: 8px;
+  }
+  .pdf-frame-wrapper {
+    min-height: 280px;
+  }
 }
 
 /* ==========================================================================

@@ -105,7 +105,7 @@ button, input, textarea {
 
 @media (max-width: 860px) {
   .site-container {
-    padding: 24px 20px 100px;
-    gap: 48px;
+    padding: 24px max(16px, env(safe-area-inset-right)) max(110px, calc(env(safe-area-inset-bottom) + 90px)) max(16px, env(safe-area-inset-left));
+    gap: 44px;
   }
 }
