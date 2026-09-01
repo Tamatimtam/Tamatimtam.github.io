@@ -1,0 +1,395 @@
+/**
+ * COMPONENTS.CSS
+ * Reusable design components: Double-border cards, pill buttons, retro stickers,
+ * floating dock nav, modal, and toast notification.
+ */
+
+/* ==========================================================================
+   1. Ale Kirser Double-Border Card Containers
+   ========================================================================== */
+.card-dark-frame {
+  background: var(--card-dark-grad);
+  border-radius: var(--radius-card-outer);
+  padding: 6px;
+  position: relative;
+  box-shadow: var(--shadow-card-dark);
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.card-dark-inner {
+  border: 2px solid var(--border-gold);
+  border-radius: var(--radius-card-inner);
+  padding: 48px;
+  color: var(--text-light);
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-image: radial-gradient(circle at top right, rgba(255, 203, 139, 0.05) 0%, transparent 60%);
+}
+
+.card-light-frame {
+  background: var(--bg-card-warm-grad);
+  border-radius: var(--radius-card-outer);
+  padding: 6px;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 2px solid var(--border-dark-subtle);
+}
+
+.card-light-inner {
+  border: 2px dashed rgba(74, 35, 28, 0.25);
+  border-radius: var(--radius-card-inner);
+  padding: 48px;
+  color: var(--text-dark);
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .card-dark-inner, .card-light-inner {
+    padding: 28px 20px;
+    border-radius: calc(var(--radius-card-inner) - 12px);
+  }
+  .card-dark-frame, .card-light-frame {
+    border-radius: calc(var(--radius-card-outer) - 12px);
+  }
+}
+
+/* ==========================================================================
+   2. Pill Buttons & Interactive Elements
+   ========================================================================== */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  text-decoration: none;
+  position: relative;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn-pill:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-pill-primary {
+  background-color: var(--accent-red);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-pill);
+  border: 2px solid transparent;
+}
+
+.btn-pill-primary:hover {
+  background-color: var(--accent-red-hover);
+  box-shadow: 0 14px 30px -4px rgba(241, 38, 57, 0.5);
+}
+
+.btn-pill-secondary {
+  background-color: var(--bg-canvas);
+  color: var(--text-dark);
+  border: 2px solid var(--text-dark);
+}
+
+.btn-pill-secondary:hover {
+  background-color: var(--text-dark);
+  color: var(--bg-canvas);
+}
+
+.btn-pill-gold {
+  background-color: var(--border-gold);
+  color: var(--card-dark);
+  border: 2px solid var(--border-gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-pill-gold:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.btn-pill-dark {
+  background-color: var(--card-dark);
+  color: var(--text-light);
+  border: 2px solid var(--border-gold);
+}
+
+.btn-pill-dark:hover {
+  background-color: var(--border-gold);
+  color: var(--card-dark);
+}
+
+.btn-pill-sm {
+  padding: 8px 18px;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   3. Retro Badges, Stickers & Section Headers
+   ========================================================================== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+.section-tag-gold {
+  background: rgba(255, 203, 139, 0.15);
+  color: var(--border-gold);
+  border: 1px solid rgba(255, 203, 139, 0.3);
+}
+
+.section-tag-dark {
+  background: rgba(35, 24, 22, 0.08);
+  color: var(--text-dark);
+  border: 1px solid rgba(35, 24, 22, 0.15);
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid var(--text-dark);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-green);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  animation: pulseDot 2s infinite;
+}
+
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 203, 139, 0.25);
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.tech-badge:hover {
+  background: rgba(255, 203, 139, 0.2);
+  border-color: var(--border-gold);
+  transform: translateY(-2px);
+}
+
+.tech-badge-dark {
+  background: rgba(35, 24, 22, 0.05);
+  border: 1px solid rgba(74, 35, 28, 0.15);
+  color: var(--text-dark);
+}
+
+.tech-badge-dark:hover {
+  background: rgba(35, 24, 22, 0.12);
+  border-color: var(--text-dark);
+}
+
+/* ==========================================================================
+   4. Floating Sticky Navigation Dock (Ale Kirser style)
+   ========================================================================== */
+.floating-nav {
+  position: fixed;
+  top: 24px;
+  right: 32px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(35, 24, 22, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 6px 8px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-gold);
+  box-shadow: var(--shadow-card-dark);
+}
+
+.nav-link {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  color: var(--text-light-muted);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--card-dark);
+  background-color: var(--border-gold);
+}
+
+@media (max-width: 860px) {
+  .floating-nav {
+    top: auto;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    overflow-x: auto;
+    padding: 6px 6px;
+  }
+  .nav-link {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   5. Interactive Project Modal
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 12, 11, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition-smooth);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-container {
+  background: var(--card-dark-grad);
+  border-radius: var(--radius-card-outer);
+  padding: 6px;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  transform: translateY(20px) scale(0.95);
+  transition: var(--transition-bounce);
+}
+
+.modal-backdrop.active .modal-container {
+  transform: translateY(0) scale(1);
+}
+
+.modal-inner {
+  border: 2px solid var(--border-gold);
+  border-radius: var(--radius-card-inner);
+  padding: 40px;
+  color: var(--text-light);
+  position: relative;
+}
+
+.modal-inner .exp-bullets li {
+  color: var(--text-light-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.modal-inner .exp-bullets li::before {
+  color: var(--border-gold);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 203, 139, 0.15);
+  border: 1px solid var(--border-gold);
+  color: var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  transition: var(--transition-smooth);
+}
+
+.modal-close-btn:hover {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: var(--accent-red);
+  transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   6. Toast Notification for 1-Click Copy
+   ========================================================================== */
+.toast-notice {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--card-dark);
+  color: var(--border-gold);
+  border: 2px solid var(--border-gold);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition-bounce);
+}
+
+.toast-notice.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

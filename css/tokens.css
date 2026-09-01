@@ -1,0 +1,65 @@
+/**
+ * TOKENS.CSS
+ * Design tokens inspired by Ale Kirser aesthetic:
+ * Warm cream background, deep espresso cards, warm gold borders, and coral red accents.
+ */
+
+:root {
+  /* --- Color Palette --- */
+  --bg-canvas: #FFF7E7;          /* Warm cozy cream canvas */
+  --bg-canvas-subtle: #FDF1DC;   /* Slightly deeper cream for subtle layers */
+  --bg-card-light: #FDE6C7;      /* Warm peach/cream card tint */
+  --bg-card-warm-grad: linear-gradient(177deg, #FAEBCE 0%, #FFE0BF 100%);
+  
+  /* Dark Espresso & Rich Chocolate */
+  --card-dark: #231816;
+  --card-dark-deep: #140E0D;
+  --card-dark-grad: linear-gradient(180deg, #231816 0.01%, #4A231C 100%);
+  --card-dark-subtle: #2D1E1B;
+  
+  /* Accents & Borders */
+  --border-gold: #FFCB8B;        /* Warm apricot gold for inner borders */
+  --border-gold-glow: rgba(255, 203, 139, 0.4);
+  --border-dark: #4A231C;
+  --border-dark-subtle: rgba(74, 35, 28, 0.2);
+  --accent-red: #F12639;         /* Vibrant signature red pill CTA */
+  --accent-red-hover: #D81A2D;
+  --accent-orange: #FFA600;      /* Starburst / award accent */
+  --accent-green: #10B981;       /* Online / available badge indicator */
+  
+  /* Text Colors */
+  --text-dark: #231816;
+  --text-dark-muted: #6E534D;
+  --text-light: #FFF7E7;
+  --text-light-muted: #E2CFBA;
+  --text-gold: #FFCB8B;
+  
+  /* --- Typography --- */
+  --font-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Comfortaa', 'Plus Jakarta Sans', cursive, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-hand: 'Caveat', cursive;
+
+  /* --- Spacing & Layout --- */
+  --max-width: 1320px;
+  --header-height: 80px;
+  
+  /* --- Border Radii (Ale Kirser signature rounded shapes) --- */
+  --radius-card-outer: 48px;
+  --radius-card-inner: 44px;
+  --radius-subcard: 24px;
+  --radius-subcard-inner: 20px;
+  --radius-pill: 999px;
+  --radius-sm: 12px;
+  
+  /* --- Shadows & Glows --- */
+  --shadow-card: 0 20px 40px -15px rgba(35, 24, 22, 0.08);
+  --shadow-card-dark: 0 25px 50px -12px rgba(20, 14, 13, 0.4);
+  --shadow-pill: 0 10px 25px -5px rgba(241, 38, 57, 0.35);
+  --shadow-gold: 0 0 30px rgba(255, 203, 139, 0.25);
+  
+  /* --- Transitions --- */
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
