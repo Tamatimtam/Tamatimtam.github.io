@@ -17,7 +17,7 @@ const projectData = {
       "Full infrastructure containerization using Docker Compose on Ubuntu Server with OPNsense firewalls."
     ],
     stack: ["Python", "Flask", "ClickHouse", "Wazuh SIEM", "Redis Pub/Sub", "PostgreSQL", "Docker", "OpenCTI"],
-    isNda: true,
+    isInquiryOnly: true,
     inquiryEmail: "mailto:pratamasiregar.business@gmail.com?subject=Inquiry%20Regarding%20SOAR%20Dashboard%20Architecture"
   },
   sdsn: {
@@ -173,7 +173,7 @@ export function initProjectModal() {
 
     // Dynamic Action Buttons
     let actionsHtml = "";
-    if (data.isNda) {
+    if (data.isInquiryOnly) {
       actionsHtml += `
         <a href="${data.inquiryEmail}" class="btn-pill btn-pill-primary">
           <span>Contact Me to Learn More</span>
