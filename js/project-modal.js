@@ -1,14 +1,14 @@
 /**
  * PROJECT-MODAL.JS
  * Interactive deep-dive modal dialog with architecture highlights,
- * NDA request email triggers, Lokatani slideshow gallery, and inline PDF reader.
+ * project inquiry triggers, Lokatani slideshow gallery, and inline PDF reader.
  */
 
 const projectData = {
   soar: {
     category: "Security SOAR & SIEM",
     title: "SOAR Security Dashboard",
-    subtitle: "Enterprise Threat Orchestration & ClickHouse Analytics (Under NDA)",
+    subtitle: "Enterprise Threat Orchestration & ClickHouse Analytics",
     overview: "Architected and containerized a high-throughput security orchestration and automated response (SOAR) dashboard integrated with Wazuh SIEM, ClickHouse, and threat intelligence feeds. Accelerated analytical queries by 50% over legacy Elasticsearch while supporting asynchronous incident triage.",
     highlights: [
       "Integrated Wazuh SIEM log pipelines, normalizers, and custom detection rule sets.",
@@ -176,7 +176,7 @@ export function initProjectModal() {
     if (data.isNda) {
       actionsHtml += `
         <a href="${data.inquiryEmail}" class="btn-pill btn-pill-primary">
-          <span>Request Details via Email (NDA)</span>
+          <span>Contact Me to Learn More</span>
           <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </a>
       `;
