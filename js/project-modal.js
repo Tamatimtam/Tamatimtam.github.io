@@ -46,6 +46,7 @@ const projectData = {
     ],
     stack: ["Google Cloud Run", "Python Flask", "MQTT", "ESP32", "Docker", "SQLite", "Vanilla JS"],
     githubUrl: "https://github.com/Tamatimtam/Lokatech-Greenhouse-Monitoring",
+    demoUrl: "https://lokagrow.vercel.app",
     pdfUrl: "assets/docs/Loka.pdf",
     pdfTitle: "LokaGrow Smart Greenhouse — Technical Report",
     gallery: [
