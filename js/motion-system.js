@@ -17,9 +17,12 @@ export function initMotionSystem() {
     return;
   }
 
-  // Register ScrollTrigger if available
+  // Register ScrollTrigger & Flip if available
   if (typeof ScrollTrigger !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
+  }
+  if (typeof Flip !== "undefined") {
+    gsap.registerPlugin(Flip);
   }
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -102,65 +105,171 @@ function initHeroEntrance(reducedMotion) {
 }
 
 /**
- * TRANSFORMING NAVIGATION BAR
- * Morphs from top-right horizontal pill into a sleek vertical command rail on the right side.
+ * TRANSFORMING NAVIGATION BAR (2-Part Weighty Kinetic Sequence)
+ * Part 1 (Exit): Anticipates with subtle compression, then cleanly disappears out of view.
+ * Part 2 (Enter): Swaps layout mode off-screen, then glides into place with mechanical weight, slowness, and settle.
  */
 function initTransformingNav(reducedMotion) {
   const nav = document.getElementById("floatingNav");
   if (!nav) return;
 
-  const navLinks = nav.querySelectorAll(".nav-link");
   let isVertical = false;
+  let currentTl = null;
 
   function setRailState(vertical) {
     if (vertical === isVertical) return;
-    isVertical = vertical;
 
     if (window.innerWidth <= 860) {
-      // Mobile always uses bottom dock
-      nav.classList.remove("is-vertical-rail");
+      if (isVertical) {
+        isVertical = false;
+        nav.classList.remove("is-vertical-rail");
+        gsap.set(nav, { clearProps: "all" });
+      }
       return;
     }
 
+    isVertical = vertical;
+
+    if (reducedMotion) {
+      nav.classList.toggle("is-vertical-rail", vertical);
+      gsap.set(nav, { clearProps: "all" });
+      return;
+    }
+
+    // Terminate any active transition cleanly before starting a new one
+    if (currentTl) {
+      currentTl.kill();
+      currentTl = null;
+    }
+
+    const navLinks = nav.querySelectorAll(".nav-link");
+    const tl = gsap.timeline({
+      onComplete: () => {
+        currentTl = null;
+        // Verify against scroll position in case of rapid direction changes
+        const currentY = window.scrollY;
+        if (isVertical && currentY < 80) {
+          setRailState(false);
+        } else if (!isVertical && currentY > 150) {
+          setRailState(true);
+        }
+      }
+    });
+    currentTl = tl;
+
     if (vertical) {
-      // Snap into Vertical Rail
-      nav.classList.add("is-vertical-rail");
+      // ==========================================
+      // SCROLLING DOWN:
+      // Part 1: Top horizontal pill anticipates & exits cleanly to the top
+      // ==========================================
+      tl.to(nav, {
+        y: 4,
+        scale: 0.98,
+        duration: 0.12,
+        ease: "power1.in"
+      })
+      .to(nav, {
+        y: -55,
+        opacity: 0,
+        scale: 0.93,
+        duration: 0.32,
+        ease: "power2.in"
+      });
 
-      if (!reducedMotion) {
-        // Snappy kinetic transition
-        gsap.fromTo(
-          nav,
-          { scale: 0.9, x: 20, rotation: 2 },
-          { scale: 1, x: 0, rotation: 0, duration: 0.38, ease: PERSONA_PUNCH, force3D: true }
-        );
+      // Brief physical pause while invisible (gives it weight and suspense)
+      tl.add(() => {
+        nav.classList.add("is-vertical-rail");
+        // Prime off-screen state on the right
+        gsap.set(nav, {
+          x: 75,
+          y: 0,
+          yPercent: -50,
+          opacity: 0,
+          scale: 0.93
+        });
+        gsap.set(navLinks, {
+          x: 18,
+          opacity: 0.3
+        });
+      }, "+=0.06");
 
-        gsap.fromTo(
-          navLinks,
-          { x: 15, opacity: 0.7 },
-          { x: 0, opacity: 1, duration: 0.28, stagger: 0.03, ease: "power3.out" }
-        );
-      }
+      // ==========================================
+      // Part 2: Glides in from the right edge with grounded weight & settle
+      // ==========================================
+      tl.to(nav, {
+        x: 0,
+        yPercent: -50,
+        opacity: 1,
+        scale: 1,
+        duration: 0.54,
+        ease: "power3.out"
+      })
+      .to(navLinks, {
+        x: 0,
+        opacity: 1,
+        duration: 0.36,
+        stagger: 0.035,
+        ease: "power2.out"
+      }, "-=0.42");
+
     } else {
-      // Return to Top Horizontal Pill
-      nav.classList.remove("is-vertical-rail");
+      // ==========================================
+      // SCROLLING UP:
+      // Part 1: Vertical rail anticipates & exits cleanly to the right edge
+      // ==========================================
+      tl.to(nav, {
+        x: -4,
+        scale: 0.98,
+        duration: 0.12,
+        ease: "power1.in"
+      })
+      .to(nav, {
+        x: 75,
+        opacity: 0,
+        scale: 0.93,
+        duration: 0.32,
+        ease: "power2.in"
+      });
 
-      if (!reducedMotion) {
-        gsap.fromTo(
-          nav,
-          { scale: 0.92, y: -15 },
-          { scale: 1, y: 0, duration: 0.35, ease: "back.out(1.8)", force3D: true }
-        );
+      // Brief physical pause while invisible
+      tl.add(() => {
+        nav.classList.remove("is-vertical-rail");
+        // Prime off-screen state above the top
+        gsap.set(nav, {
+          y: -55,
+          x: 0,
+          yPercent: 0,
+          opacity: 0,
+          scale: 0.93
+        });
+        gsap.set(navLinks, {
+          y: -10,
+          x: 0,
+          opacity: 0.3
+        });
+      }, "+=0.06");
 
-        gsap.fromTo(
-          navLinks,
-          { y: -8, opacity: 0.8 },
-          { y: 0, opacity: 1, duration: 0.25, stagger: 0.02, ease: "power2.out" }
-        );
-      }
+      // ==========================================
+      // Part 2: Drops in from the top with satisfying physical settle
+      // ==========================================
+      tl.to(nav, {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 0.54,
+        ease: "power3.out"
+      })
+      .to(navLinks, {
+        y: 0,
+        opacity: 1,
+        duration: 0.36,
+        stagger: 0.03,
+        ease: "power2.out"
+      }, "-=0.42");
     }
   }
 
-  // Scroll listener with threshold hysteresis (150px / 100px)
+  // Scroll listener with threshold hysteresis (150px down / 80px up)
   let scrollTicking = false;
   window.addEventListener("scroll", () => {
     if (!scrollTicking) {
@@ -168,7 +277,7 @@ function initTransformingNav(reducedMotion) {
         const sy = window.scrollY;
         if (sy > 150 && !isVertical) {
           setRailState(true);
-        } else if (sy < 100 && isVertical) {
+        } else if (sy < 80 && isVertical) {
           setRailState(false);
         }
         scrollTicking = false;
