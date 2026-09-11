@@ -73,8 +73,23 @@ const projectData = {
     githubUrl: "https://github.com/Tamatimtam/KertasFolio",
     demoUrl: "https://kertasfolio.vercel.app/"
   }
+},
+  algostudio: {
+    category: "Client-Side WASM & Benchmarking",
+    title: "AlgoStudio",
+    subtitle: "In-Browser WebAssembly Python & SQL Algorithm Workbench",
+    overview: "Zero-backend algorithmic study and interview practice workbench powered by Pyodide WebAssembly. Executes Python and SQLite test suites entirely client-side with dedicated Web Worker isolation, chaos watchdog timers, and curated problem variations.",
+    highlights: [
+      "Integrated Pyodide WebAssembly engine executing Python 3 & SQLite in-browser with sub-millisecond local compute latency.",
+      "Chaos engineering watchdog: isolated Web Worker thread with a 5.0s auto-kill timer preventing UI freezes on accidental infinite loops.",
+      "Curated problem ledger featuring deceptive interview variations (Min-Heap, Max-Heap, Two-Queue O(N) linear merge, Interval DP, and SQL window queries).",
+      "Interactive CodeMirror workspace with live syntax highlighting, autocomplete dictionaries, tab management, and automated test runners."
+    ],
+    stack: ["WebAssembly", "Pyodide", "Web Workers", "Python", "SQLite", "JavaScript", "CodeMirror"],
+    githubUrl: "https://github.com/Tamatimtam/interview-bench",
+    demoUrl: "https://tamatimtam.github.io/interview-bench/"
+  }
 };
-
 export function initProjectModal() {
   // Project Details Modal Elements
   const projectModal = document.getElementById("projectModal");
