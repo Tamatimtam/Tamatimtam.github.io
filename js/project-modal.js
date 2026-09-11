@@ -72,8 +72,7 @@ const projectData = {
     stack: ["Next.js", "TypeScript", "IndexedDB", "Vanilla CSS", "PDF Engine"],
     githubUrl: "https://github.com/Tamatimtam/KertasFolio",
     demoUrl: "https://kertasfolio.vercel.app/"
-  }
-},
+  },
   algostudio: {
     category: "Client-Side WASM & Benchmarking",
     title: "AlgoStudio",
