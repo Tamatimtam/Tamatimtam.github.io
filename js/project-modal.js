@@ -10,43 +10,45 @@ const projectData = {
   soar: {
     category: "Security SOAR & SIEM",
     title: "SOAR Security Dashboard",
-    subtitle: "Enterprise Threat Orchestration & ClickHouse Analytics",
-    overview: "Architected and containerized a high-throughput security orchestration and automated response (SOAR) dashboard integrated with Wazuh SIEM, ClickHouse, and threat intelligence feeds. Accelerated analytical queries by 50% over legacy Elasticsearch while supporting asynchronous incident triage.",
+    subtitle: "Security Log Ingestion & Fast Threat Hunting Dashboard",
+    overview: "I built this dashboard to make security log hunting much faster and less painful. It connects to Wazuh SIEM to pull incoming server logs, checks suspicious IPs against threat intelligence feeds (like OpenCTI and AbuseIPDB), and stores everything in ClickHouse so you can search through millions of security events in seconds.",
     highlights: [
-      "Integrated Wazuh SIEM log pipelines, normalizers, and custom detection rule sets.",
-      "Threat intelligence enrichment via OpenCTI, AlienVault OTX, Shodan, and AbuseIPDB.",
-      "Engineered decoupled background task workers using Python, Redis Pub/Sub, and ClickHouse.",
-      "Full infrastructure containerization using Docker Compose on Ubuntu Server with OPNsense firewalls."
+      "Connected Wazuh SIEM log streams with custom detection rules.",
+      "Enriched suspicious IP addresses with threat feeds like OpenCTI, AbuseIPDB, and Shodan.",
+      "Switched heavy analytics from Elasticsearch to ClickHouse, making search queries over 50% faster.",
+      "Containerized the whole setup with Docker Compose on Ubuntu Server behind OPNsense firewalls."
     ],
-    stack: ["Python", "Flask", "ClickHouse", "Wazuh SIEM", "Redis Pub/Sub", "PostgreSQL", "Docker", "OpenCTI"],
+    stack: ["Python", "Flask", "ClickHouse", "Wazuh SIEM", "Redis", "Docker", "OpenCTI"],
     isInquiryOnly: true,
     inquiryEmail: "mailto:pratamasiregar.business@gmail.com?subject=Inquiry%20Regarding%20SOAR%20Dashboard%20Architecture"
   },
   sdsn: {
     category: "Interactive Web Portal",
     title: "SDSN Southeast Asia",
-    subtitle: "Sustainable Development Solutions Network Portal",
-    overview: "Standalone Next.js portal built for SDSN Indonesia to empower regional sustainable development policy initiatives with interactive storytelling, 2D physics simulations, and responsive telemetry visualization.",
+    subtitle: "Interactive Storytelling Website & Physics Playground",
+    overview: "The official company profile and policy portal for SDSN Indonesia. Instead of using a heavy framework, we built the entire site using native HTML, CSS, and vanilla JavaScript. We added 2D physics interactions with Matter.js, smooth animations with GSAP ScrollTrigger, and buttery scrolling with Lenis to make reading climate and policy reports actually fun.",
     highlights: [
-      "Interactive SDG data storytelling powered by Matter.js 2D physics and GSAP ScrollTrigger.",
-      "Modular REST API data ingestion with optimized server-side rendering and asset pipelines.",
-      "Achieved 30%+ faster page load speeds and smooth navigation with Lenis smooth scroll."
+      "100% native frontend built with clean HTML5, CSS3, and modern vanilla JavaScript.",
+      "Interactive SDG data physics simulations using Matter.js 2D rigid bodies.",
+      "Silky smooth scrolling and timeline scroll triggers powered by Lenis and GSAP.",
+      "Clean modular code and optimized asset loading for snappy page loads."
     ],
-    stack: ["Next.js 14", "TypeScript", "GSAP ScrollTrigger", "Matter.js", "Lenis", "Vanilla CSS", "REST APIs"],
+    stack: ["Vanilla HTML5", "CSS3", "JavaScript", "GSAP ScrollTrigger", "Matter.js", "Lenis"],
     githubUrl: "https://github.com/Tamatimtam/SDSN",
     demoUrl: "https://sdsnindonesia.org"
   },
   lokagrow: {
     category: "IoT & Cloud Automation",
     title: "LokaGrow Smart Greenhouse",
-    subtitle: "Automated Telemetry & Microclimate Actuator Network (Capstone PBL)",
-    overview: "End-to-end IoT monitoring and automated greenhouse control system engineered in collaboration with Lokatani urban farming. Captures real-time temperature, humidity, and light metrics to automate misting and airflow actuators.",
+    subtitle: "Real-Time Greenhouse Sensor Monitoring & Actuator Control",
+    overview: "An IoT monitoring system we built together with Lokatani urban farming. It gathers temperature, humidity, and light readings from greenhouse sensors in real time and automatically triggers misting pumps and ventilation fans so the plants stay happy and healthy without needing someone to watch them 24/7.",
     highlights: [
-      "Engineered ESP32 microcontroller telemetry pipelines communicating via MQTT protocols.",
-      "Deployed Python Flask backend and telemetry microservices as Docker containers on Google Cloud Run.",
-      "Successfully completed a 2-week intensive pilot at Lokatani's facility, delivering a validated PoC."
+      "Coded ESP32 microcontrollers to read environmental sensors and publish telemetry over MQTT.",
+      "Built a lightweight Python Flask backend running as Docker containers on Google Cloud Run.",
+      "Hooked up automated relays to trigger water misting and ventilation fans when thresholds are reached.",
+      "Deployed the setup in a real 2-week field pilot at Lokatani's greenhouse facility."
     ],
-    stack: ["Google Cloud Run", "Python Flask", "MQTT", "ESP32", "Docker", "SQLite", "Vanilla JS"],
+    stack: ["ESP32", "Python Flask", "MQTT", "Google Cloud Run", "Docker", "SQLite", "Vanilla JS"],
     githubUrl: "https://github.com/Tamatimtam/Lokatech-Greenhouse-Monitoring",
     demoUrl: "https://lokagrow.vercel.app",
     pdfUrl: "assets/docs/Loka.pdf",
@@ -64,31 +66,58 @@ const projectData = {
   kertasfolio: {
     category: "Fullstack Web Application",
     title: "KertasFolio",
-    subtitle: "Tactile WYSIWYG Document & CV Builder",
-    overview: "Print-paper styled fullstack document and CV builder built with Next.js, featuring client-side IndexedDB persistence, tactile typography, and local REST API capabilities.",
+    subtitle: "Paper-Styled Offline-First Document & CV Builder",
+    overview: "A document editor designed to feel like working on real, tactile paper. It saves all your data directly inside your browser's IndexedDB storage—so you don't even need an internet connection and your personal info never gets sent to any third-party server. Built with pure Vanilla CSS, no bloated UI kits.",
     highlights: [
-      "WYSIWYG live layout engine with dynamic print-to-PDF rendering pipelines.",
-      "Client-side persistence using IndexedDB for seamless offline-first document editing.",
-      "Zero UI library bloat—crafted with pure Vanilla CSS and semantic components."
+      "True offline-first architecture powered by client-side IndexedDB storage.",
+      "WYSIWYG layout editor with clean CSS print styles that convert directly to sharp PDFs.",
+      "Zero external UI library bloat—crafted with lightweight Vanilla CSS and TypeScript."
     ],
-    stack: ["Next.js", "TypeScript", "IndexedDB", "Vanilla CSS", "PDF Engine"],
+    stack: ["Next.js", "TypeScript", "IndexedDB", "Vanilla CSS", "Print Engine"],
     githubUrl: "https://github.com/Tamatimtam/KertasFolio",
     demoUrl: "https://kertasfolio.vercel.app/"
   },
   algostudio: {
     category: "Client-Side WASM & Benchmarking",
     title: "AlgoStudio",
-    subtitle: "In-Browser WebAssembly Python & SQL Algorithm Workbench",
-    overview: "Zero-backend algorithmic study and interview practice workbench powered by Pyodide WebAssembly. Executes Python and SQLite test suites entirely client-side with dedicated Web Worker isolation, chaos watchdog timers, and curated problem variations.",
+    subtitle: "In-Browser Python & SQL Algorithm Workbench (Pyodide WASM)",
+    overview: "A playground for grinding technical interview questions without needing to set up a local environment or ping a remote server. It runs real Python 3 and SQLite right in your browser using Pyodide WebAssembly, isolated inside a Web Worker thread with an automatic watchdog timer so your browser never locks up.",
     highlights: [
-      "Integrated Pyodide WebAssembly engine executing Python 3 & SQLite in-browser with sub-millisecond local compute latency.",
-      "Chaos engineering watchdog: isolated Web Worker thread with a 5.0s auto-kill timer preventing UI freezes on accidental infinite loops.",
-      "Curated problem ledger featuring deceptive interview variations (Min-Heap, Max-Heap, Two-Queue O(N) linear merge, Interval DP, and SQL window queries).",
-      "Interactive CodeMirror workspace with live syntax highlighting, autocomplete dictionaries, tab management, and automated test runners."
+      "Runs Python 3 and SQLite locally in-browser with sub-millisecond compute using Pyodide WebAssembly.",
+      "Web Worker thread sandboxing with an automatic 5.0s timeout watchdog to stop infinite loops safely.",
+      "Curated collection of deceptive interview variations (Min-Heap, Max-Heap, Two-Queue linear merge, SQL window queries).",
+      "Full interactive editor with live syntax highlighting, keyboard shortcuts, and automated test suite checks."
     ],
-    stack: ["WebAssembly", "Pyodide", "Web Workers", "Python", "SQLite", "JavaScript", "CodeMirror"],
+    stack: ["WebAssembly", "Pyodide", "Web Workers", "Python", "SQLite", "CodeMirror", "JavaScript"],
     githubUrl: "https://github.com/Tamatimtam/interview-bench",
     demoUrl: "https://tamatimtam.github.io/interview-bench/"
+  },
+  "pnj-formatter": {
+    category: "Campus Utility & PDF Automation",
+    title: "PNJ Skripsi Page Formatter",
+    subtitle: "Browser Tool for Formatting & Splitting PNJ Thesis PDFs",
+    overview: "Formatting a thesis according to Politeknik Negeri Jakarta rules is usually a huge headache with Word margins and page numbers. I made this browser tool to automate the whole process: it handles Roman front matter, Arabic body numbering, chapter bottom-center positioning, campus watermark stamping, and splits the final PDF into upload-ready chapter files. Everything runs purely on your own device.",
+    highlights: [
+      "Automatic Roman (i, ii) and Arabic (1, 2) pagination with PNJ BAB chapter bottom-center placement.",
+      "Department auto-text footer stamping for 'Jurusan Teknik Informatika dan Komputer – Politeknik Negeri Jakarta'.",
+      "One-click thesis PDF splitter producing clean submission packages (Title, Abstract, Chapters 1-5, References).",
+      "100% client-side with pdf-lib and pdf.js—no documents or student data are ever uploaded to any server."
+    ],
+    stack: ["JavaScript", "PDF-Lib", "PDF.js", "Fontkit", "Tailwind CSS", "Client-Side Only"],
+    demoUrl: "https://tamatimtam.github.io/pnj-skripsi-page-formatter/"
+  },
+  multinetics: {
+    category: "Campus Search Engine & Academic Tools",
+    title: "Multinetics Helper",
+    subtitle: "Instant Journal Article Search & Proposal Prep Tools",
+    overview: "Finding references on PNJ's official Multinetics journal site used to be super slow and frustrating. My friends and I scraped and indexed the articles so students can search titles, authors, and keywords with instant results, plus we added tools to extract specific PDF pages for thesis proposal defense files.",
+    highlights: [
+      "Instant client-side search across hundreds of Multinetics journal publications with keyword and volume filters.",
+      "Proposal Skripsi PDF extraction workbench to grab required proposal pages with ease.",
+      "Built by students, for students, to make finding relevant local references quick and painless."
+    ],
+    stack: ["Vanilla JavaScript", "PDF.js", "PDF-Lib", "Fira Sans", "JSON Database", "CSS3"],
+    demoUrl: "https://multinetics-helper.github.io/"
   }
 };
 export function initProjectModal() {

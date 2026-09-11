@@ -1,19 +1,131 @@
 /**
  * PROJECTS.CSS
- * Selected Works: Visual hero cards with smooth hover lift,
- * image banner scaling, and quick action buttons.
+ * Selected Works: Category-Filtered Curated Archive.
+ * - Static Chapter Navigation Bar (no sticky scroll-down)
+ * - Tab Filtering: Only shows projects in the currently selected category
+ * - Unified Card Layout: All projects share the identical high-fidelity card structure
+ * - Prominent Company / Client Badges on Professional work
  */
 
 .projects-section {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 28px;
+  position: relative;
 }
+
+/* ==========================================================================
+   1. STATIC CHAPTER NAVIGATION BAR
+   ========================================================================== */
+
+.works-nav-wrapper {
+  position: static;
+  display: flex;
+  justify-content: center;
+  margin: 0 0 12px;
+}
+
+.works-chapter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card-dark);
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.works-chapter-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-light-muted);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chapter-btn:hover {
+  color: var(--text-light);
+  background: rgba(255, 203, 139, 0.1);
+}
+
+.chapter-btn.active {
+  color: var(--card-dark);
+  background: var(--border-gold);
+  box-shadow: 0 4px 14px rgba(255, 203, 139, 0.4);
+}
+
+.chapter-idx {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.chapter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.15);
+  color: inherit;
+  transition: inherit;
+}
+
+.chapter-btn.active .chapter-count {
+  background: rgba(35, 24, 22, 0.2);
+  color: var(--card-dark);
+}
+
+/* ==========================================================================
+   2. CATEGORY-FILTERED CHAPTER BLOCKS
+   ========================================================================== */
+
+.works-chapters-display {
+  position: relative;
+  width: 100%;
+}
+
+.works-chapter-block {
+  display: none;
+  opacity: 0;
+  flex-direction: column;
+  gap: 24px;
+  transition: opacity 0.3s ease;
+}
+
+.works-chapter-block.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   3. UNIFIED PROJECT GRID & CARDS
+   ========================================================================== */
 
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
+  gap: 28px;
 }
 
 /* Project Card Outer Frame */
@@ -30,6 +142,7 @@
   flex-direction: column;
   overflow: hidden;
   height: 100%;
+  border-radius: var(--radius-card-inner);
 }
 
 .project-card:hover {
@@ -66,12 +179,12 @@
 .project-banner-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(35, 24, 22, 0.85) 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(35, 24, 22, 0.88) 0%, transparent 60%);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: 16px;
-  opacity: 0.9;
+  padding: 14px 16px;
+  opacity: 0.92;
   transition: opacity var(--transition-fast);
 }
 
@@ -106,7 +219,7 @@
 
 /* Card Content Area */
 .project-card-body {
-  padding: 24px 24px 28px;
+  padding: 22px 24px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -120,6 +233,29 @@
   gap: 10px;
 }
 
+/* Company / Client / Affiliation Row */
+.project-company-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.project-company-badge {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  background: rgba(241, 38, 57, 0.1);
+  border: 1px solid rgba(241, 38, 57, 0.25);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .project-badge-row {
   display: flex;
   align-items: center;
@@ -128,7 +264,7 @@
 
 .project-category {
   font-family: var(--font-display);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--border-gold);
   text-transform: uppercase;
@@ -136,7 +272,7 @@
 }
 
 .project-year {
-  font-family: var(--font-code);
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--text-light-muted);
 }
@@ -145,11 +281,11 @@
   font-size: 22px;
   font-weight: 800;
   color: var(--text-light);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .project-desc {
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: var(--text-light-muted);
 }
@@ -158,7 +294,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 .tech-badge {
@@ -176,92 +312,164 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid rgba(255, 203, 139, 0.15);
 }
 
-/* Interactive Gallery inside Modal */
-.modal-gallery-wrapper {
-  margin: 16px 0 24px;
-  background: #110B0A;
-  border-radius: 12px;
-  border: 1.5px solid var(--border-gold);
-  overflow: hidden;
-  position: relative;
-}
+/* ==========================================================================
+   4. CHAPTER 04: JUST FOR FUN (Playful WIP Slot)
+   ========================================================================== */
 
-.modal-gallery-img-box {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  position: relative;
-  overflow: hidden;
-}
-
-.modal-gallery-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #0D0706;
-}
-
-.modal-gallery-bar {
+.fun-playground-card {
+  border: 2px dashed var(--border-dark-subtle);
+  border-radius: var(--radius-card-inner);
+  background: rgba(253, 230, 199, 0.45);
+  padding: 48px 36px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: rgba(35, 24, 22, 0.95);
-  border-top: 1px solid rgba(255, 203, 139, 0.2);
+  text-align: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.modal-gallery-caption {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--border-gold);
+.fun-playground-card:hover {
+  border-color: var(--accent-red);
+  background: rgba(253, 230, 199, 0.7);
+  box-shadow: 0 12px 32px -10px rgba(74, 35, 28, 0.15);
 }
 
-.modal-gallery-btn {
+.fun-stamp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   background: var(--card-dark);
-  border: 1px solid var(--border-gold);
   color: var(--border-gold);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
+  border: 1px solid var(--border-gold);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.modal-gallery-btn:hover {
-  background: var(--border-gold);
-  color: var(--card-dark);
+.fun-hero-typography {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 900;
+  color: var(--text-dark);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0;
+  user-select: none;
 }
+
+.fun-subtext {
+  max-width: 580px;
+  font-size: 15px;
+  color: var(--text-dark-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.fun-poke-toy {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fun-poke-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-dark);
+  color: var(--border-gold);
+  border: 1.5px solid var(--border-gold);
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 8px 18px rgba(35, 24, 22, 0.2);
+}
+
+.fun-poke-btn:hover {
+  transform: scale(1.06);
+  background: var(--accent-red);
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 10px 24px rgba(241, 38, 57, 0.35);
+}
+
+.fun-poke-btn:active {
+  transform: scale(0.96);
+}
+
+.fun-poke-response {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dark-muted);
+  min-height: 20px;
+  transition: opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE DESIGN
+   ========================================================================== */
 
 @media (max-width: 860px) {
-  .projects-section {
-    gap: 24px;
+  .works-nav-wrapper {
+    justify-content: flex-start;
+    overflow-x: auto;
   }
+
+  .works-chapter-bar {
+    width: auto;
+  }
+
+  .chapter-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
   .projects-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
   }
+
   .project-card-body {
     padding: 20px 18px 22px;
     gap: 14px;
   }
+
   .project-name {
     font-size: 20px;
   }
+
   .project-desc {
     font-size: 13.5px;
     line-height: 1.55;
   }
+
   .project-actions {
     gap: 8px;
   }
+
   .project-actions .btn-pill {
     padding: 8px 14px;
     font-size: 12.5px;
+  }
+
+  .fun-playground-card {
+    padding: 36px 20px;
   }
 }

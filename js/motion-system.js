@@ -45,6 +45,10 @@ export function initMotionSystem() {
   if (!prefersReducedMotion) {
     initCard3DTilt();
   }
+
+  // 6. Selected Works Chapter Navigator & Playground Toy
+  initChapterNavigator(prefersReducedMotion);
+  initFunPokeToy();
 }
 
 /**
@@ -481,36 +485,31 @@ function initScrollChoreography() {
     );
   }
 
-  // 2. PROJECTS SECTION: Alternating Tilt & Snap
-  const projectCards = document.querySelectorAll(".project-card");
-  projectCards.forEach((card, index) => {
-    const isEven = index % 2 === 0;
-    gsap.fromTo(
-      card,
-      {
-        y: 45,
-        x: isEven ? -25 : 25,
-        rotation: isEven ? -1.5 : 1.5,
-        opacity: 0,
-        scale: 0.95
-      },
-      {
-        y: 0,
-        x: 0,
-        rotation: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.65,
-        ease: PERSONA_PUNCH,
-        force3D: true,
-        scrollTrigger: {
-          trigger: card,
-          start: "top 86%",
-          toggleActions: "play none none none"
+  // 2. SELECTED WORKS: Active Category Entrance
+  const activeChapterBlock = document.querySelector(".works-chapter-block.active");
+  if (activeChapterBlock) {
+    const cards = activeChapterBlock.querySelectorAll(".project-card, .fun-playground-card");
+    if (cards.length > 0) {
+      gsap.fromTo(
+        cards,
+        { y: 35, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: PERSONA_PUNCH,
+          force3D: true,
+          scrollTrigger: {
+            trigger: "#projects",
+            start: "top 82%",
+            toggleActions: "play none none none"
+          }
         }
-      }
-    );
-  });
+      );
+    }
+  }
 
   // 3. EXPERIENCE SECTION: Staggered Timeline Items
   const expItems = document.querySelectorAll(".exp-accordion-item");
@@ -602,7 +601,7 @@ function initScrollChoreography() {
 function initCard3DTilt() {
   if (!window.matchMedia("(hover: hover)").matches) return;
 
-  const tiltTargets = document.querySelectorAll(".project-card, .hero-avatar-standalone");
+  const tiltTargets = document.querySelectorAll(".flagship-spotlight, .work-object-tile, .hero-avatar-standalone");
 
   tiltTargets.forEach((card) => {
     let bounds = null;
@@ -644,3 +643,98 @@ function initCard3DTilt() {
     });
   });
 }
+
+/**
+ * SELECTED WORKS CHAPTER NAVIGATOR
+ * Interactive segmented controller with smooth jump & scroll-spy highlighting.
+ */
+function initChapterNavigator(reducedMotion) {
+  const chapterBtns = document.querySelectorAll(".chapter-btn");
+  const chapterBlocks = document.querySelectorAll(".works-chapter-block");
+
+  if (!chapterBtns.length || !chapterBlocks.length) return;
+
+  chapterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.classList.contains("active")) return;
+
+      const targetId = btn.getAttribute("data-chapter-target");
+      const targetBlock = document.getElementById(targetId);
+
+      if (targetBlock) {
+        // Update nav button active states
+        chapterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        // Hide all blocks, show the chosen one
+        chapterBlocks.forEach((block) => {
+          block.classList.remove("active");
+          block.style.display = "none";
+        });
+
+        targetBlock.style.display = "flex";
+        // Force reflow
+        void targetBlock.offsetWidth;
+        targetBlock.classList.add("active");
+
+        // Animate incoming cards with punchy spring
+        const targetCards = targetBlock.querySelectorAll(".project-card, .fun-playground-card");
+        if (!reducedMotion && typeof gsap !== "undefined" && targetCards.length > 0) {
+          gsap.fromTo(
+            targetCards,
+            { y: 22, opacity: 0, scale: 0.97 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.45,
+              stagger: 0.08,
+              ease: PERSONA_PUNCH,
+              force3D: true
+            }
+          );
+        }
+      }
+    });
+  });
+}
+
+/**
+ * PLAYFUL POKE TOY (Chapter 04 Easter Egg)
+ * Click reaction toy with snappy GSAP punch & cheeky messages.
+ */
+function initFunPokeToy() {
+  const pokeBtn = document.getElementById("funPokeBtn");
+  const responseArea = document.getElementById("funPokeResponse");
+
+  if (!pokeBtn || !responseArea) return;
+
+  const quips = [
+    "☕ Midnight caffeine levels: 98%. Ready to commit!",
+    "👾 Shaders got confused, but they look pretty sick now.",
+    "🚀 Compiling dreams into WebAssembly bytecode...",
+    "🎮 100% bug-free (until you press F12).",
+    "✨ Teaching CSS divs to obey the laws of physics.",
+    "🎧 Listening to lo-fi beats while refactoring at 3 AM."
+  ];
+
+  let clickIndex = 0;
+
+  pokeBtn.addEventListener("click", () => {
+    if (typeof gsap !== "undefined") {
+      gsap.fromTo(
+        pokeBtn,
+        { scale: 0.88, rotate: -4 },
+        { scale: 1, rotate: 0, duration: 0.45, ease: "back.out(3.0)" }
+      );
+    }
+
+    responseArea.style.opacity = "0";
+    setTimeout(() => {
+      responseArea.textContent = quips[clickIndex % quips.length];
+      responseArea.style.opacity = "1";
+      clickIndex++;
+    }, 120);
+  });
+}
+

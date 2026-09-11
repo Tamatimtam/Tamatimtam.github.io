@@ -109,127 +109,393 @@
       </div>
     </section>
 
-    <!-- 3. SELECTED WORKS (VISUAL HERO HIGHLIGHTS) -->
+    <!-- 3. SELECTED WORKS (CURATED INTERACTIVE ARCHIVE) -->
     <section class="projects-section reveal-fade-up" id="projects" aria-label="Featured Projects">
       <div class="section-header">
         <span class="section-tag section-tag-dark">Portfolio</span>
         <h2 class="section-title">Selected Works</h2>
-        <p class="section-subtitle">Real-world systems spanning security orchestration, interactive storytelling, and IoT telemetry.</p>
+        <p class="section-subtitle">A collection of things I've built—from security monitoring tools and IoT dashboards to fun web experiments and campus utilities.</p>
       </div>
 
-      <div class="projects-grid">
-        <!-- 1. SOAR Dashboard -->
-        <article class="project-card card-dark-frame">
-          <div class="card-dark-inner">
-            <div class="project-banner-wrap">
-              <img src="assets/images/projects/soar-preview.png" alt="SOAR Security Dashboard Architecture" class="project-banner-img">
-              <div class="project-banner-overlay"><span class="project-banner-badge" style="background:#2563EB; color:#fff;">Enterprise System</span><span class="project-banner-hint">Quick View ↗</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-top">
-                <div class="project-badge-row"><span class="project-category">Security SOAR & SIEM</span><span class="project-year">2025</span></div>
-                <h3 class="project-name">SOAR Dashboard</h3>
-                <p class="project-desc">Flask security orchestration dashboard integrated with Wazuh SIEM, ClickHouse, and threat intelligence feeds. Accelerated queries by 50% over legacy Elasticsearch.</p>
-                <div class="project-tags"><span class="tech-badge">Python</span><span class="tech-badge">Flask</span><span class="tech-badge">ClickHouse</span><span class="tech-badge">Redis</span><span class="tech-badge">Docker</span></div>
-              </div>
-              <div class="project-actions">
-                <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="soar"><span>Architecture Info</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-                <a href="mailto:pratamasiregar.business@gmail.com?subject=Inquiry%20Regarding%20SOAR%20Dashboard%20Architecture" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();"><span>Contact Me to Learn More</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
+      <!-- Static Chapter Navigation Bar -->
+      <div class="works-nav-wrapper">
+        <nav class="works-chapter-bar" aria-label="Selected Works Categories">
+          <button class="chapter-btn active" data-chapter-target="chapter-professional">
+            <span class="chapter-idx">01</span>
+            <span>Professional Work</span>
+            <span class="chapter-count">3</span>
+          </button>
+          <button class="chapter-btn" data-chapter-target="chapter-personal">
+            <span class="chapter-idx">02</span>
+            <span>Personal Projects</span>
+            <span class="chapter-count">2</span>
+          </button>
+          <button class="chapter-btn" data-chapter-target="chapter-campus">
+            <span class="chapter-idx">03</span>
+            <span>Campus Related</span>
+            <span class="chapter-count">2</span>
+          </button>
+          <button class="chapter-btn" data-chapter-target="chapter-fun">
+            <span class="chapter-idx">04</span>
+            <span>Just For Fun</span>
+            <span class="chapter-count">WIP</span>
+          </button>
+        </nav>
+      </div>
 
-        <!-- 2. SDSN Southeast Asia -->
-        <article class="project-card card-dark-frame">
-          <div class="card-dark-inner">
-            <div class="project-banner-wrap">
-              <img src="assets/images/projects/sdsn-preview.jpg" alt="SDSN Southeast Asia Portal" class="project-banner-img">
-              <div class="project-banner-overlay"><span class="project-banner-badge">Live Production</span><span class="project-banner-hint">Quick View ↗</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-top">
-                <div class="project-badge-row"><span class="project-category">Interactive Web Portal</span><span class="project-year">2026</span></div>
-                <h3 class="project-name">SDSN Southeast Asia</h3>
-                <p class="project-desc">Standalone Next.js sustainable development portal with interactive policy data storytelling, Matter.js 2D physics, and GSAP ScrollTrigger animations.</p>
-                <div class="project-tags"><span class="tech-badge">Next.js 14</span><span class="tech-badge">TypeScript</span><span class="tech-badge">GSAP</span><span class="tech-badge">Matter.js</span></div>
+      <div class="works-chapters-display">
+        <!-- ==========================================
+             01 — PROFESSIONAL WORK (Active by default)
+             ========================================== -->
+        <div class="works-chapter-block active" id="chapter-professional">
+          <div class="projects-grid">
+            <!-- 1. SOAR Dashboard -->
+            <article class="project-card card-dark-frame" data-modal-project="soar">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/soar-preview.png" alt="SOAR Security Dashboard Architecture" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge" style="background:#2563EB; color:#fff;">Enterprise System</span>
+                    <span class="project-banner-hint">Quick View ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">🏢 PT Lawang Sewu Teknologi</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">Security SOAR & SIEM</span>
+                      <span class="project-year">2025</span>
+                    </div>
+                    <h3 class="project-name">SOAR Dashboard</h3>
+                    <p class="project-desc">A security dashboard I built to catch cyber threats and suspicious activity. It connects to Wazuh to grab logs, pulls threat intelligence to see if IPs are sketchy, and stores everything in ClickHouse so searching millions of security logs takes seconds instead of minutes.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">Python</span>
+                      <span class="tech-badge">Flask</span>
+                      <span class="tech-badge">ClickHouse</span>
+                      <span class="tech-badge">Wazuh SIEM</span>
+                      <span class="tech-badge">Redis</span>
+                      <span class="tech-badge">Docker</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="soar">
+                      <span>Architecture Info</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="mailto:pratamasiregar.business@gmail.com?subject=Inquiry%20Regarding%20SOAR%20Dashboard%20Architecture" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>Contact Me to Learn More</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="sdsn"><span>Architecture Info</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-                <a href="https://github.com/Tamatimtam/SDSN" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();"><span>GitHub</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-              </div>
-            </div>
-          </div>
-        </article>
+            </article>
 
-        <!-- 3. LokaGrow Smart Greenhouse -->
-        <article class="project-card card-dark-frame">
-          <div class="card-dark-inner">
-            <div class="project-banner-wrap">
-              <img src="assets/images/projects/lokagrow-cover.jpg" alt="LokaGrow Smart Greenhouse" class="project-banner-img">
-              <div class="project-banner-overlay"><span class="project-banner-badge">IoT & Cloud PBL</span><span class="project-banner-hint">View Gallery ↗</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-top">
-                <div class="project-badge-row"><span class="project-category">IoT & Cloud Automation</span><span class="project-year">2025</span></div>
-                <h3 class="project-name">LokaGrow Telemetry</h3>
-                <p class="project-desc">Automated greenhouse telemetry network with real-time MQTT sensor data ingestion pipelines deployed as Docker microservices on Google Cloud Run.</p>
-                <div class="project-tags"><span class="tech-badge">Google Cloud Run</span><span class="tech-badge">Python Flask</span><span class="tech-badge">MQTT</span><span class="tech-badge">ESP32</span></div>
+            <!-- 2. SDSN Southeast Asia -->
+            <article class="project-card card-dark-frame" data-modal-project="sdsn">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/sdsn-preview.jpg" alt="SDSN Southeast Asia Portal" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge">Live Production</span>
+                    <span class="project-banner-hint">Quick View ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">🏢 SDSN Indonesia</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">Interactive Web Portal</span>
+                      <span class="project-year">2026</span>
+                    </div>
+                    <h3 class="project-name">SDSN Southeast Asia</h3>
+                    <p class="project-desc">The new company profile and interactive website for SDSN Indonesia. Built completely with vanilla HTML, CSS, and JavaScript—no heavy frameworks! Added fun physics animations with Matter.js and smooth scrolling with GSAP so exploring sustainable development policies actually feels engaging.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">Vanilla HTML/CSS</span>
+                      <span class="tech-badge">JavaScript</span>
+                      <span class="tech-badge">GSAP</span>
+                      <span class="tech-badge">Matter.js</span>
+                      <span class="tech-badge">Lenis</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="sdsn">
+                      <span>Architecture Info</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="https://github.com/Tamatimtam/SDSN" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>GitHub</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                  </div>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="lokagrow"><span>Architecture & Gallery</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-                <a href="https://lokagrow.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();"><span>Live Demo</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-                <button class="btn-pill btn-pill-dark btn-pill-sm" data-open-pdf="assets/docs/Loka.pdf" data-pdf-title="LokaGrow Smart Greenhouse — Technical Report" onclick="event.stopPropagation();"><span>Open PDF</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></button>
-              </div>
-            </div>
-          </div>
-        </article>
+            </article>
 
-        <!-- 4. KertasFolio -->
-        <article class="project-card card-dark-frame">
-          <div class="card-dark-inner">
-            <div class="project-banner-wrap">
-              <img src="assets/images/projects/kertasfolio-preview.png" alt="KertasFolio Document Builder" class="project-banner-img">
-              <div class="project-banner-overlay"><span class="project-banner-badge">Open Source</span><span class="project-banner-hint">Quick View ↗</span></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-top">
-                <div class="project-badge-row"><span class="project-category">Fullstack Web App</span><span class="project-year">2025</span></div>
-                <h3 class="project-name">KertasFolio</h3>
-                <p class="project-desc">Fullstack document generator built with Next.js & TypeScript with client-side IndexedDB persistence and dynamic print-to-PDF rendering pipelines.</p>
-                <div class="project-tags"><span class="tech-badge">Next.js</span><span class="tech-badge">TypeScript</span><span class="tech-badge">IndexedDB</span><span class="tech-badge">Vanilla CSS</span></div>
+            <!-- 3. LokaGrow Smart Greenhouse -->
+            <article class="project-card card-dark-frame" data-modal-project="lokagrow">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/lokagrow-cover.jpg" alt="LokaGrow Smart Greenhouse" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge">IoT & Cloud PBL</span>
+                    <span class="project-banner-hint">View Gallery ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">🏢 PT Lokatani</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">IoT & Cloud Automation</span>
+                      <span class="project-year">2025</span>
+                    </div>
+                    <h3 class="project-name">LokaGrow Telemetry</h3>
+                    <p class="project-desc">A greenhouse monitoring platform that measures temp, humidity, and brightness levels in real time! Used to automate misting fans and grow lights to help farmers have an easier time seeing if their crops are healthy or not.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">ESP32</span>
+                      <span class="tech-badge">Python Flask</span>
+                      <span class="tech-badge">MQTT</span>
+                      <span class="tech-badge">Google Cloud Run</span>
+                      <span class="tech-badge">Docker</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="lokagrow">
+                      <span>Architecture & Gallery</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="https://lokagrow.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>Live Demo</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                    <button class="btn-pill btn-pill-dark btn-pill-sm" data-open-pdf="assets/docs/Loka.pdf" data-pdf-title="LokaGrow Smart Greenhouse — Technical Report" onclick="event.stopPropagation();">
+                      <span>Open PDF</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="kertasfolio"><span>Architecture Info</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-                <a href="https://kertasfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();"><span>Live Demo</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-                <a href="https://github.com/Tamatimtam/KertasFolio" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();"><span>GitHub</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-              </div>
-            </div>
+            </article>
           </div>
-        </article>
+        </div>
 
-        <!-- 5. AlgoStudio Interview Workbench -->
-        <article class="project-card card-dark-frame">
-          <div class="card-dark-inner">
-            <div class="project-banner-wrap">
-              <img src="assets/images/projects/algostudio-preview.png" alt="AlgoStudio Interview Algorithm Workbench" class="project-banner-img">
-              <div class="project-banner-overlay"><span class="project-banner-badge">Live WASM</span><span class="project-banner-hint">Quick View ↗</span></div>
+        <!-- ==========================================
+             02 — PERSONAL PROJECTS
+             ========================================== -->
+        <div class="works-chapter-block" id="chapter-personal">
+          <div class="projects-grid">
+            <!-- 1. KertasFolio -->
+            <article class="project-card card-dark-frame" data-modal-project="kertasfolio">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/kertasfolio-preview.png" alt="KertasFolio Document Builder" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge">Open Source</span>
+                    <span class="project-banner-hint">Quick View ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">⚡ Personal Lab / Open Source</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">Fullstack Web App</span>
+                      <span class="project-year">2025</span>
+                    </div>
+                    <h3 class="project-name">KertasFolio</h3>
+                    <p class="project-desc">A clean, paper-styled document and CV builder. It keeps all your edits saved locally in your browser with IndexedDB so you can work offline and nothing ever leaves your device, plus you can export neat print-ready PDFs in one click.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">Next.js</span>
+                      <span class="tech-badge">TypeScript</span>
+                      <span class="tech-badge">IndexedDB</span>
+                      <span class="tech-badge">Vanilla CSS</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="kertasfolio">
+                      <span>Architecture Info</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="https://kertasfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>Live Demo</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                    <a href="https://github.com/Tamatimtam/KertasFolio" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>GitHub</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. AlgoStudio Interview Workbench -->
+            <article class="project-card card-dark-frame" data-modal-project="algostudio">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/algostudio-preview.png" alt="AlgoStudio Interview Algorithm Workbench" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge">Live WASM</span>
+                    <span class="project-banner-hint">Quick View ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">⚡ Personal Lab / Open Source</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">Client-Side WASM & Benchmarking</span>
+                      <span class="project-year">2026</span>
+                    </div>
+                    <h3 class="project-name">AlgoStudio</h3>
+                    <p class="project-desc">An in-browser Python and SQL workbench for practicing tricky interview questions. It runs your code locally inside your browser using WebAssembly (Pyodide), with an automatic watchdog timer so accidental infinite loops don't freeze your tab.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">WebAssembly</span>
+                      <span class="tech-badge">Pyodide</span>
+                      <span class="tech-badge">Web Worker</span>
+                      <span class="tech-badge">Python</span>
+                      <span class="tech-badge">SQLite</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="algostudio">
+                      <span>Architecture Info</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="https://tamatimtam.github.io/interview-bench/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>Live Demo</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                    <a href="https://github.com/Tamatimtam/interview-bench" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>GitHub</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             03 — CAMPUS RELATED
+             ========================================== -->
+        <div class="works-chapter-block" id="chapter-campus">
+          <div class="projects-grid">
+            <!-- 1. PNJ Skripsi Page Formatter -->
+            <article class="project-card card-dark-frame" data-modal-project="pnj-formatter">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/pnj-formatter-preview.png" alt="PNJ Skripsi Page Formatter" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge">Academic Utility</span>
+                    <span class="project-banner-hint">Quick View ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">🏛 Politeknik Negeri Jakarta</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">Campus Utility & PDF Automation</span>
+                      <span class="project-year">2026</span>
+                    </div>
+                    <h3 class="project-name">PNJ Skripsi Page Formatter</h3>
+                    <p class="project-desc">A little tool I made to save PNJ students from the nightmare of thesis formatting. It fixes Roman vs Arabic page numbers, sticks chapter numbers in the bottom-center, slaps on the campus watermark, and splits your PDF into submission files in seconds—100% in your browser.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">JavaScript</span>
+                      <span class="tech-badge">PDF-Lib</span>
+                      <span class="tech-badge">PDF.js</span>
+                      <span class="tech-badge">Fontkit</span>
+                      <span class="tech-badge">Tailwind CSS</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="pnj-formatter">
+                      <span>Architecture Info</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="https://tamatimtam.github.io/pnj-skripsi-page-formatter/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>Live Demo</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Multinetics Helper -->
+            <article class="project-card card-dark-frame" data-modal-project="multinetics">
+              <div class="card-dark-inner">
+                <div class="project-banner-wrap">
+                  <img src="assets/images/projects/multinetics-preview.png" alt="Multinetics Helper" class="project-banner-img">
+                  <div class="project-banner-overlay">
+                    <span class="project-banner-badge">Academic Search & Tools</span>
+                    <span class="project-banner-hint">Quick View ↗</span>
+                  </div>
+                </div>
+                <div class="project-card-body">
+                  <div class="project-top">
+                    <div class="project-company-row">
+                      <span class="project-company-badge">🏛 Politeknik Negeri Jakarta</span>
+                    </div>
+                    <div class="project-badge-row">
+                      <span class="project-category">Campus Search Engine & Academic Tools</span>
+                      <span class="project-year">2025</span>
+                    </div>
+                    <h3 class="project-name">Multinetics Helper</h3>
+                    <p class="project-desc">A search tool my friends and I built for PNJ students writing their thesis. PNJ's official journal website is pretty painful to browse, so we indexed all the articles for instant search and added handy PDF tools for proposal prep.</p>
+                    <div class="project-tags">
+                      <span class="tech-badge">Vanilla JS</span>
+                      <span class="tech-badge">PDF.js</span>
+                      <span class="tech-badge">PDF-Lib</span>
+                      <span class="tech-badge">Fira Sans</span>
+                      <span class="tech-badge">JSON DB</span>
+                    </div>
+                  </div>
+                  <div class="project-actions">
+                    <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="multinetics">
+                      <span>Architecture Info</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </button>
+                    <a href="https://multinetics-helper.github.io/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();">
+                      <span>Live Demo</span>
+                      <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             04 — JUST FOR FUN (Coming Soon)
+             ========================================== -->
+        <div class="works-chapter-block" id="chapter-fun">
+          <div class="fun-playground-card">
+            <div class="fun-stamp-badge">
+              <span>● WIP Laboratory</span>
             </div>
-            <div class="project-card-body">
-              <div class="project-top">
-                <div class="project-badge-row"><span class="project-category">Client-Side WASM & Benchmarking</span><span class="project-year">2026</span></div>
-                <h3 class="project-name">AlgoStudio</h3>
-                <p class="project-desc">In-browser Python & SQL interview algorithm workbench powered by Pyodide WebAssembly. Zero-backend execution with Web Worker sandboxing, infinite-loop chaos watchdog timers, and curated problem variations.</p>
-                <div class="project-tags"><span class="tech-badge">WebAssembly</span><span class="tech-badge">Pyodide</span><span class="tech-badge">Web Worker</span><span class="tech-badge">Python</span><span class="tech-badge">SQLite</span></div>
-              </div>
-              <div class="project-actions">
-                <button class="btn-pill btn-pill-gold btn-pill-sm" data-modal-project="algostudio"><span>Architecture Info</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></button>
-                <a href="https://tamatimtam.github.io/interview-bench/" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-primary btn-pill-sm" onclick="event.stopPropagation();"><span>Live Demo</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
-                <a href="https://github.com/Tamatimtam/interview-bench" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pill-dark btn-pill-sm" onclick="event.stopPropagation();"><span>GitHub</span><svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
-              </div>
+            <h4 class="fun-hero-typography">Coming Soon</h4>
+            <p class="fun-subtext">Currently cooking weird WebGL shaders, interactive audio experiments, and creative UI physics late into the night. Watch this space.</p>
+            <div class="fun-poke-toy">
+              <button class="fun-poke-btn" id="funPokeBtn" type="button">
+                <span>👾 Poke Pratama's Lab</span>
+              </button>
+              <div class="fun-poke-response" id="funPokeResponse"></div>
             </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
