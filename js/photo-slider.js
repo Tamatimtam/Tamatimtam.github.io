@@ -81,7 +81,32 @@ export function initPhotoSlider() {
   }
 
   sliderWrapper.addEventListener("mouseenter", stopAutoplay);
-  sliderWrapper.addEventListener("mouseleave", startAutoplay);
+  sliderWrapper.addEventListener("mouseleave", () => {
+    if (isObserverVisible && !document.hidden) startAutoplay();
+  });
+
+  // Pause autoplay when tab is hidden or when the slider is scrolled out of view
+  let isObserverVisible = true;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      isObserverVisible = entry.isIntersecting;
+      if (isObserverVisible && !document.hidden) {
+        startAutoplay();
+      } else {
+        stopAutoplay();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  observer.observe(sliderWrapper);
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopAutoplay();
+    } else if (isObserverVisible) {
+      startAutoplay();
+    }
+  });
 
   startAutoplay();
 }

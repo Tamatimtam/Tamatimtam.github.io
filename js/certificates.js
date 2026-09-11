@@ -4,6 +4,8 @@
  * with hover grow/glow animations and a rich HD certificate modal viewer.
  */
 
+import { openKineticModal, closeKineticModal } from './motion-system.js';
+
 export const certificatesData = [
   {
     id: "cert-toeic",
@@ -332,16 +334,12 @@ export function initCertificatesMarquee() {
     }
     mActions.innerHTML = actionButtons;
 
-    certModal.classList.add("open", "active");
-    document.body.classList.add("modal-open");
-    document.body.style.overflow = "hidden";
+    openKineticModal(certModal);
   }
 
   function closeCertModal() {
     if (!certModal) return;
-    certModal.classList.remove("open", "active");
-    document.body.classList.remove("modal-open");
-    document.body.style.overflow = "";
+    closeKineticModal(certModal);
   }
 
   // Event Delegation for clicking cards in the marquees

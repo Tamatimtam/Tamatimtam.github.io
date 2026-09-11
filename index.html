@@ -14,8 +14,31 @@
 <body>
 
   <header>
-    <nav class="floating-nav" aria-label="Quick Navigation">
-      <a href="#about" class="nav-link">About</a><a href="#projects" class="nav-link">Projects</a><a href="#experience" class="nav-link">Experience</a><a href="#education" class="nav-link">Education</a><a href="#awards" class="nav-link">Awards</a><a href="#contact" class="nav-link">Contact</a>
+    <nav class="floating-nav" id="floatingNav" aria-label="Quick Navigation">
+      <a href="#about" class="nav-link" data-nav-target="about">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="nav-text">About</span>
+      </a>
+      <a href="#projects" class="nav-link" data-nav-target="projects">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span class="nav-text">Projects</span>
+      </a>
+      <a href="#experience" class="nav-link" data-nav-target="experience">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="nav-text">Experience</span>
+      </a>
+      <a href="#education" class="nav-link" data-nav-target="education">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        <span class="nav-text">Education</span>
+      </a>
+      <a href="#awards" class="nav-link" data-nav-target="awards">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <span class="nav-text">Awards</span>
+      </a>
+      <a href="#contact" class="nav-link" data-nav-target="contact">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="nav-text">Contact</span>
+      </a>
     </nav>
   </header>
 
@@ -189,7 +212,7 @@
         <article class="project-card card-dark-frame">
           <div class="card-dark-inner">
             <div class="project-banner-wrap">
-              <img src="assets/images/projects/kertasfolio-preview.png" alt="AlgoStudio Interview Algorithm Workbench" class="project-banner-img">
+              <img src="assets/images/projects/algostudio-preview.png" alt="AlgoStudio Interview Algorithm Workbench" class="project-banner-img">
               <div class="project-banner-overlay"><span class="project-banner-badge">Live WASM</span><span class="project-banner-hint">Quick View ↗</span></div>
             </div>
             <div class="project-card-body">
@@ -557,6 +580,9 @@
     <span>✨</span><span id="toastMessage">Email copied to clipboard!</span>
   </div>
 
+  <!-- GSAP & ScrollTrigger Motion Suite -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

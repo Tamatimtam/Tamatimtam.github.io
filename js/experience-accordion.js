@@ -1,6 +1,6 @@
 /**
  * EXPERIENCE-ACCORDION.JS
- * Manages click-to-expand accordion for work experience timeline.
+ * Manages click-to-expand accordion with snappy, reliable physics.
  */
 
 export function initExperienceAccordion() {
@@ -13,23 +13,68 @@ export function initExperienceAccordion() {
 
     if (!trigger || !content) return;
 
-    // Open first item by default
-    if (index === 0) {
+    function openItem() {
       item.classList.add("is-open");
-      content.style.maxHeight = content.scrollHeight + "px";
+      trigger.setAttribute("aria-expanded", "true");
+      content.style.maxHeight = (content.scrollHeight + 60) + "px";
+      content.style.opacity = "1";
+
+      // Animate bullets if GSAP is available
+      if (typeof gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const bullets = content.querySelectorAll(".exp-bullets li");
+        if (bullets.length > 0) {
+          gsap.fromTo(
+            bullets,
+            { x: -16, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.35,
+              stagger: 0.05,
+              ease: "power2.out",
+              delay: 0.05,
+              overwrite: "auto"
+            }
+          );
+        }
+      }
     }
 
-    trigger.addEventListener("click", () => {
-      const isOpen = item.classList.contains("is-open");
+    function closeItem() {
+      item.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+      content.style.maxHeight = "0px";
+      content.style.opacity = "0";
+    }
 
-      // Toggle current item
+    // Open first item by default
+    if (index === 0) {
+      openItem();
+    } else {
+      closeItem();
+    }
+
+    // Toggle on trigger click
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      const isOpen = item.classList.contains("is-open");
       if (isOpen) {
-        item.classList.remove("is-open");
-        content.style.maxHeight = null;
+        closeItem();
       } else {
-        item.classList.add("is-open");
-        content.style.maxHeight = content.scrollHeight + "px";
+        openItem();
       }
     });
   });
+
+  // Dynamically recalculate max-height on window resize if open
+  window.addEventListener("resize", () => {
+    accordionItems.forEach((item) => {
+      if (item.classList.contains("is-open")) {
+        const content = item.querySelector(".exp-accordion-body");
+        if (content) {
+          content.style.maxHeight = (content.scrollHeight + 60) + "px";
+        }
+      }
+    });
+  }, { passive: true });
 }

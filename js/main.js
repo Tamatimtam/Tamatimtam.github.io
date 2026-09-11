@@ -10,8 +10,10 @@ import { initProjectModal } from './project-modal.js';
 import { initContactForm } from './contact-form.js';
 import { initScrollEffects } from './scroll-effects.js';
 import { initCertificatesMarquee } from './certificates.js';
+import { initMotionSystem } from './motion-system.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMotionSystem();
   initRoleRotator();
   initPhotoSlider();
   initExperienceAccordion();

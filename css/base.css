@@ -26,13 +26,21 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  /* Subtle tactile dotted pattern blended with warm ambient radial glows */
+}
+
+/* GPU-accelerated fixed background layer (eliminates full-screen repaint lag on scroll) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background-image: 
     radial-gradient(rgba(74, 35, 28, 0.09) 1.2px, transparent 1.2px),
     radial-gradient(circle at 15% 10%, rgba(255, 203, 139, 0.25) 0%, transparent 40%),
     radial-gradient(circle at 85% 60%, rgba(241, 38, 57, 0.06) 0%, transparent 45%);
   background-size: 24px 24px, 100% 100%, 100% 100%;
-  background-attachment: fixed;
+  transform: translateZ(0);
 }
 
 /* Custom Scrollbar */

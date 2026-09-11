@@ -4,6 +4,8 @@
  * project inquiry triggers, Lokatani slideshow gallery, and inline PDF reader.
  */
 
+import { openKineticModal, closeKineticModal } from './motion-system.js';
+
 const projectData = {
   soar: {
     category: "Security SOAR & SIEM",
@@ -228,14 +230,13 @@ export function initProjectModal() {
       openPdfModal(data.pdfUrl, data.pdfTitle || "Technical Report");
     });
 
-    projectModal.classList.add("open", "active");
+    openKineticModal(projectModal);
     syncBodyScrollLock();
   }
 
   function closeProjectModal() {
     if (!projectModal) return;
-    projectModal.classList.remove("open", "active");
-    syncBodyScrollLock();
+    closeKineticModal(projectModal, syncBodyScrollLock);
   }
 
   // Open Inline PDF Reader Modal
@@ -246,15 +247,16 @@ export function initProjectModal() {
     if (pdfDownloadLink) pdfDownloadLink.href = pdfUrl;
     if (pdfNewTabLink) pdfNewTabLink.href = pdfUrl;
 
-    pdfModal.classList.add("open", "active");
+    openKineticModal(pdfModal);
     syncBodyScrollLock();
   }
 
   function closePdfModal() {
     if (!pdfModal) return;
-    pdfModal.classList.remove("open", "active");
-    if (pdfViewerFrame) pdfViewerFrame.src = "";
-    syncBodyScrollLock();
+    closeKineticModal(pdfModal, () => {
+      if (pdfViewerFrame) pdfViewerFrame.src = "";
+      syncBodyScrollLock();
+    });
   }
 
   // 1. Hook up all elements with data-modal-project attribute
