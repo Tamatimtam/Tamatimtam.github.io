@@ -553,6 +553,202 @@ body.modal-open {
 }
 
 /* ==========================================================================
+   5b. External Link Confirmation Modal (Hold up! Interactive Modal)
+   ========================================================================== */
+.ext-modal-backdrop {
+  z-index: 1100; /* Higher than regular project/cert modals */
+}
+
+.ext-modal-container {
+  max-width: 490px;
+  width: 100%;
+  border-radius: 36px;
+  padding: 5px;
+  background: var(--card-dark-grad);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 203, 139, 0.15);
+  transform-origin: center center;
+  overflow: visible;
+}
+
+.ext-modal-inner {
+  border: 2px solid var(--border-gold);
+  border-radius: 32px;
+  padding: 34px 30px 28px;
+  position: relative;
+  text-align: left;
+  background: radial-gradient(circle at top right, rgba(255, 203, 139, 0.09), transparent 65%);
+}
+
+.ext-modal-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ext-modal-tag {
+  font-size: 11px;
+  padding: 3px 12px;
+  letter-spacing: 0.06em;
+}
+
+.ext-modal-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-light);
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.ext-modal-lead {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-light);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.ext-modal-url-box {
+  background: rgba(18, 12, 11, 0.8);
+  border: 1.5px solid rgba(255, 203, 139, 0.35);
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease;
+}
+
+.ext-modal-url-box:hover {
+  border-color: var(--border-gold);
+}
+
+.ext-modal-url-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 203, 139, 0.14);
+}
+
+.ext-modal-url-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.ext-modal-url-dot.dot-red { background: #F12639; }
+.ext-modal-url-dot.dot-gold { background: #FFCB8B; }
+.ext-modal-url-dot.dot-green { background: #10B981; }
+
+.ext-modal-url-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-light-muted);
+  opacity: 0.7;
+  margin-left: auto;
+}
+
+.ext-modal-url-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ext-modal-url-icon {
+  flex-shrink: 0;
+  color: var(--border-gold);
+  margin-top: 2px;
+}
+
+.ext-modal-url-text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--border-gold);
+  word-break: break-all;
+  user-select: all;
+}
+
+.ext-modal-reassure {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-light-muted);
+  margin-bottom: 24px;
+}
+
+.ext-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 203, 139, 0.14);
+}
+
+.ext-btn-cancel {
+  background: transparent !important;
+  border: 1.5px solid rgba(255, 203, 139, 0.35) !important;
+  color: var(--text-light-muted) !important;
+  padding: 10px 22px !important;
+  font-size: 14px !important;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+}
+
+.ext-btn-cancel:hover {
+  border-color: var(--border-gold) !important;
+  color: var(--text-light) !important;
+  background: rgba(255, 203, 139, 0.12) !important;
+}
+
+.ext-btn-confirm {
+  background: var(--accent-red) !important;
+  color: #fff !important;
+  border: 1.5px solid var(--accent-red) !important;
+  padding: 10px 24px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 4px 18px rgba(241, 38, 57, 0.45);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ext-btn-confirm:hover {
+  background: var(--accent-red-hover) !important;
+  border-color: var(--accent-red-hover) !important;
+  box-shadow: 0 6px 22px rgba(241, 38, 57, 0.65);
+}
+
+@media (max-width: 480px) {
+  .ext-modal-container {
+    border-radius: 28px;
+  }
+  .ext-modal-inner {
+    padding: 24px 20px 20px;
+    border-radius: 24px;
+  }
+  .ext-modal-title {
+    font-size: 26px;
+  }
+  .ext-modal-actions {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+  .ext-modal-actions .btn-pill {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    6. Toast Notification for 1-Click Copy
    ========================================================================== */
 .toast-notice {

@@ -842,6 +842,57 @@
     </div>
   </div>
 
+  <!-- EXTERNAL LINK CONFIRMATION MODAL -->
+  <div class="modal-backdrop ext-modal-backdrop" id="extModal" role="dialog" aria-modal="true" aria-labelledby="extModalTitle" aria-describedby="extModalDesc">
+    <div class="modal-container ext-modal-container">
+      <div class="modal-inner ext-modal-inner">
+        <button class="modal-close-btn" id="extModalCloseBtn" aria-label="Close dialog">✕</button>
+        
+        <div class="ext-modal-badge-row">
+          <span class="section-tag section-tag-gold ext-modal-tag">External Jump</span>
+        </div>
+
+        <h3 class="ext-modal-title" id="extModalTitle">Hold up!</h3>
+        
+        <div class="ext-modal-body" id="extModalDesc">
+          <p class="ext-modal-lead">
+            <span id="extModalLeadText">You're about to leave this little corner of the internet.</span><br>
+            This link will take you to:
+          </p>
+
+          <div class="ext-modal-url-box">
+            <div class="ext-modal-url-header">
+              <span class="ext-modal-url-dot dot-red"></span>
+              <span class="ext-modal-url-dot dot-gold"></span>
+              <span class="ext-modal-url-dot dot-green"></span>
+              <span class="ext-modal-url-label">DESTINATION</span>
+            </div>
+            <div class="ext-modal-url-content">
+              <svg class="ext-modal-url-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span class="ext-modal-url-text" id="extModalUrl">https://...</span>
+            </div>
+          </div>
+
+          <p class="ext-modal-reassure" id="extModalReassureText">Nothing suspicious, that's just where this project lives.</p>
+        </div>
+
+        <div class="ext-modal-actions">
+          <button type="button" class="btn-pill btn-pill-dark ext-btn-cancel" id="extModalCancel">
+            <span>neva' mind</span>
+          </button>
+          <button type="button" class="btn-pill btn-pill-primary ext-btn-confirm" id="extModalConfirm">
+            <span>let's go!</span>
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="13 17 18 12 13 7"/><line x1="6" y1="12" x2="18" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-notice" id="toastNotice" role="alert">
     <span>✨</span><span id="toastMessage">Email copied to clipboard!</span>
   </div>

@@ -11,9 +11,11 @@ import { initContactForm } from './contact-form.js';
 import { initScrollEffects } from './scroll-effects.js';
 import { initCertificatesMarquee } from './certificates.js';
 import { initMotionSystem } from './motion-system.js';
+import { initExternalLinkModal } from './external-links.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   initMotionSystem();
+  initExternalLinkModal();
   initRoleRotator();
   initPhotoSlider();
   initExperienceAccordion();
